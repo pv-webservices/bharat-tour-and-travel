@@ -17,5 +17,7 @@ const greet = (topic) => `Hello ${site.name}, I would like to enquire about ${to
 
 export const vehicleEnquiry = (vehicle) => whatsappUrl(`${greet('a vehicle')}\n\nVehicle: ${vehicle}\n\n${CLOSING}`);
 
+export const supportEnquiry = () => whatsappUrl(`Hello ${site.name}, I need help with my travel plans.`);
+
 /** Enquiry from a page: what it is about, and which page it came from. */
 export const pageEnquiry = ({ topic, page }) => whatsappUrl(`${greet(topic)} (From the ${page} page)\n\n${CLOSING}`);

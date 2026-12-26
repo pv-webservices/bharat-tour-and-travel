@@ -12,6 +12,8 @@ import Milestone from '../components/Milestone.astro';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
 import CtaBanner from '../components/CtaBanner.astro';
+import SupportBand from '../components/SupportBand.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
 import heroWide from '../assets/img/editorial/hero-lake.webp';
 import heroTall from '../assets/img/editorial/hero-tall.webp';
 import highway from '../assets/img/editorial/story-highway.webp';
@@ -86,6 +88,8 @@ const steps = [
     <ul role="list" class="container">{trust.map((item) => <li><Icon name={item.icon} /><span>{item.label}</span></li>)}</ul>
   </section>
 
+  <SupportBand />
+
   <section class="section services" aria-labelledby="services-title">
     <div class="container">
       <div class="section-head">
@@ -139,6 +143,8 @@ const steps = [
     </div>
   </section>
 
+  <GoogleReviews />
+
   <section class="section faq-section" aria-labelledby="faq-title">
     <div class="container split">
       <div><h2 id="faq-title">Before you set off.</h2><p class="lead muted">Something else on your mind? <a href="/contact">Ask us directly</a>.</p></div>
@@ -155,7 +161,7 @@ const steps = [
   picture, .hero img { width: 100%; height: 100%; }
   .hero img { object-fit: cover; }
   .hero .container { z-index: 1; padding-top: 1.75rem; }
-  h1 { font-size: clamp(2rem, 10.6vw, 3.6rem); line-height: 1.08; }
+  h1 { font-size: clamp(1.75rem, 8.8vw, 2.9rem); line-height: 1.12; }
   h1 span { display: block; }
   .gold { color: #ffc04d; }
   .hero .lead { font-weight: 500; margin-block: 0.55rem 1rem; max-width: 22rem; }

@@ -1,4 +1,4 @@
-import { site } from './site';
+import { instagram, profile, site } from './site';
 import type { Service } from './services';
 
 const businessId = `${site.url}/#business`;
@@ -12,6 +12,15 @@ export const businessSchema = {
   image: `${site.url}/og-image.jpg`,
   description: 'Taxi rentals, car rentals, tempo travellers and chauffeur-driven travel from Bhopal.',
   telephone: site.phones.map((phone) => phone.href.replace('tel:', '')),
+  sameAs: [instagram, profile.link],
+  hasMap: profile.link,
+  geo: { '@type': 'GeoCoordinates', latitude: profile.latitude, longitude: profile.longitude },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'customer support',
+    telephone: site.phones[0].href.replace('tel:', ''),
+    hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
+  },
   areaServed: [{ '@type': 'City', name: 'Bhopal' }, { '@type': 'Country', name: 'India' }],
   address: {
     '@type': 'PostalAddress',

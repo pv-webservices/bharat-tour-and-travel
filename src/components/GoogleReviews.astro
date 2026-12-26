@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+import { mapLink } from '../data/site';
+import { googleReviews } from '../data/reviews';
+const { rating, count, asOf, quotes } = googleReviews;
+const score = rating.toFixed(1);
+---
+<section class="section reviews" aria-labelledby="reviews-title">
+  <div class="container">
+    <div class="summary">
+      <h2 id="reviews-title">Our Google reviews.</h2>
+      <p class="score">
+        <strong>{score}</strong>
+        <span class="stars" role="img" aria-label={`Rated ${score} out of 5`}>{[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}</span>
+      </p>
+      <p class="muted">From {count} reviews on our Google Business Profile, as of {asOf}.</p>
+      <a class="btn btn-navy" href={mapLink} target="_blank" rel="noopener">Read our Google reviews <Icon name="arrow" class="arrow" /></a>
+    </div>
+    {quotes.length > 0 && (
+      <ul role="list" class="quotes">{quotes.map(({ name, text }) => <li><blockquote><p>{text}</p></blockquote><p class="name">{name}, on Google</p></li>)}</ul>
+    )}
+  </div>
+</section>
+<style>
+  .reviews { background: var(--white); }
+  .container { display: grid; gap: 2rem 5rem; align-items: center; }
+  .summary { display: grid; gap: 0.8rem; justify-items: center; text-align: center; }
+  .score { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1rem; }
+  strong { font: 800 clamp(2.6rem, 2rem + 2vw, 4rem)/1.1 var(--font-display); }
+  .stars { display: flex; gap: 0.2rem; color: var(--amber); }
+  .stars :global(svg) { width: 1.8rem; height: 1.8rem; }
+  .quotes { display: grid; gap: 1rem; }
+  li { background: var(--mist); border-radius: var(--radius); padding: 1.4rem; }
+  .name { margin-top: 0.7rem; font-weight: 600; }
+  @media (max-width: 520px) { .btn { width: 100%; } }
+  @media (min-width: 760px) { .quotes { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } }
+</style>
