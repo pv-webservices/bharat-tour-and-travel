@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import hero from '../../assets/img/page-corporate.webp';
+import cabin from '../../assets/img/service-corporate.webp';
+const uses = [
+  { title: 'Client visits', text: 'Collect a guest from the airport or station and take them to your office, site or hotel.' },
+  { title: 'Meetings across the city', text: 'One car for the day, so the gap between appointments is time to prepare.' },
+  { title: 'Site and factory travel', text: 'Day trips to project sites and plants outside Bhopal, returning the same evening if you need to.' },
+  { title: 'Conferences and events', text: 'Several vehicles for delegates and speakers, planned from your event schedule.' },
+  { title: 'Team movement', text: 'Tempo travellers for offsites, training days and staff outings.' },
+];
+---
+<ServicePage slug="corporate-travel"
+  title="Corporate Travel & Car Hire in Bhopal"
+  description="Corporate travel services in Bhopal: chauffeur-driven cars for client visits, meetings, site travel and events, plus travellers for teams."
+  hero={{ image: hero, alt: 'Driver holding the car door for a business traveller outside an office', heading: 'Arrive ready for the meeting.', lead: 'Chauffeur-driven cars in Bhopal for the people who represent your business, and the people visiting it.', tone: 'sand', position: '85% 50%' }}
+  vehicles={{ heading: 'For one guest or the whole team.', text: 'A sedan for everyday meetings, the Crysta when the guest matters most, a traveller when the team moves together.' }}
+  closing="Plan your next business trip.">
+  <section class="section agenda on-dark">
+    <div class="container">
+      <h2>Where companies use us.</h2>
+      <ul role="list">{uses.map((use) => <li><h3>{use.title}</h3><p class="muted">{use.text}</p></li>)}</ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container brief">
+      <Image src={cabin} alt="Business traveller seated in the rear of a car, looking out of the window" widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 46vw" />
+      <div>
+        <h2>A good brief gets a good quote.</h2>
+        <p class="lead muted">Send these on WhatsApp or by email and we can respond to the whole requirement at once.</p>
+        <ul class="ticks"><li>Dates and reporting times</li><li>Pickup points and stops</li><li>Number of guests and vehicles</li><li>Name and number of the person travelling</li><li>Any billing details your accounts team needs</li></ul>
+      </div>
+    </div>
+  </section>
+</ServicePage>
+<style>
+  .agenda { background: var(--navy); }
+  .agenda .container { display: grid; gap: 1.25rem 5rem; align-items: start; }
+  .agenda li { padding-block: 1.1rem; border-top: 1px solid rgb(255 255 255 / 0.22); }
+  .agenda h3 { font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.1rem); color: var(--amber); }
+  .brief { display: grid; gap: 1.75rem 5rem; align-items: center; }
+  .brief > :global(img) { border-radius: var(--radius); width: 100%; }
+  .lead { margin-block: 0.8rem 0.9rem; }
+  @media (min-width: 860px) { .agenda .container { grid-template-columns: 1fr 1.5fr; } .brief { grid-template-columns: 1.1fr 1fr; } }
+</style>

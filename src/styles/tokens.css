@@ -1,0 +1,46 @@
+:root {
+  /* Brand, from the logo */
+  --indigo: #203b78;
+  --indigo-deep: #172c5c;
+  --amber: #f4a629;
+  --amber-soft: #ffe3b0;
+  --amber-ink: #9a4a05;
+  --navy: #101d37;
+  /* Surfaces */
+  --white: #fff;
+  --ivory: #fcfaf6;
+  --sand: #f6efe2;
+  --mist: #e8eef5;
+  --line: #d8dfe9;
+  /* Text */
+  --slate: #45536b;
+  --on-dark: #d9e2f1;
+  --whatsapp: #0f7a43;
+  --error: #b3261e;
+
+  --font-display: 'Anek Latin Variable', 'Anek Latin', 'Arial Narrow', sans-serif;
+  --font-body: Hind, 'Noto Sans', sans-serif;
+
+  --step-page: clamp(2.3rem, 1.4rem + 3.8vw, 4.4rem);
+  --step-section: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  --step-card: clamp(1.3rem, 1.2rem + 0.45vw, 1.6rem);
+  --step-lead: clamp(1.1rem, 1.05rem + 0.3vw, 1.28rem);
+
+  --gutter: clamp(1.1rem, 5vw, 6rem);
+  --container: 100rem;
+  --section: clamp(3.25rem, 2rem + 5vw, 7rem);
+  /* The angle of the logo's "B", used on the header, page heroes and form. */
+  --slant: clamp(1.5rem, 4vw, 4.5rem);
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 22px 48px -20px rgb(16 29 55 / 0.35);
+  --shadow-sm: 0 8px 22px -12px rgb(16 29 55 / 0.28);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fast: 0.22s;
+
+  --header-h: 4.5rem;
+  --action-h: 4rem;
+}
+@media (min-width: 1081px) { :root { --header-h: 5.5rem; --action-h: 0rem; } }

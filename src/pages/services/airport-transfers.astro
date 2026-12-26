@@ -1,0 +1,36 @@
+---
+import ServicePage from '../../layouts/ServicePage.astro';
+import Steps from '../../components/Steps.astro';
+import hero from '../../assets/img/page-airport.webp';
+const steps = [
+  { title: 'Share your flight', text: 'Flight number, date and landing or departure time.' },
+  { title: 'Tell us who and what', text: 'Passengers, suitcases and anything bulky, so the boot is big enough.' },
+  { title: 'We confirm the car', text: 'You get availability and an estimate on WhatsApp or by phone.' },
+  { title: 'Stay in touch', text: 'If your flight changes, message or call so the pickup can be adjusted with you.' },
+];
+---
+<ServicePage slug="airport-transfers"
+  title="Airport Taxi in Bhopal | Pickup & Drop Service"
+  description="Airport taxi service in Bhopal for pickup and drop. Share your flight, passengers and luggage on WhatsApp and we will suggest a suitable car."
+  hero={{ image: hero, alt: 'Driver loading a suitcase into an Innova Crysta outside an airport terminal at dawn', heading: 'Land. Load. Head home.', lead: 'Airport pickup and drop in Bhopal, planned around your flight time and the bags you are carrying.', tone: 'navy', position: '82% 60%' }}
+  vehicles={{ heading: 'Match the car to the luggage.', text: 'Two people with cabin bags fit a hatchback. A family back from a long holiday usually needs a third row or more boot.' }}
+  closing="Send us your flight details.">
+  <section class="section"><div class="container plan"><h2>From flight number to front door.</h2><Steps steps={steps} row /></div></section>
+  <section class="two">
+    <div class="dep on-dark"><h2>Flying out</h2><p class="muted">Work backwards from your airline’s reporting time, then add a margin for traffic. Give us the pickup time you are comfortable with and we will plan to it.</p></div>
+    <div class="arr"><h2>Flying in</h2><p>Send the landing time and the name to look for. Continuing to another city? Ask for the airport pickup and the outstation leg as one journey.</p></div>
+  </section>
+</ServicePage>
+<style>
+  .plan { display: grid; gap: 1.75rem; }
+  .two { display: grid; background: var(--amber); }
+  .two > div { padding: clamp(2.5rem, 6vw, 6rem) var(--gutter); }
+  .two p { margin-top: 0.7rem; max-width: 34rem; }
+  .dep { background: var(--indigo); }
+  @media (max-width: 859px) { .dep { padding-bottom: calc(2.5rem + var(--slant)) !important; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); } }
+  @media (min-width: 860px) {
+    .two { grid-template-columns: 1fr 1fr; }
+    .dep { margin-right: calc(var(--slant) * -1); padding-right: calc(var(--slant) * 2.5) !important; padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2)) !important; clip-path: polygon(0 0, 100% 0, calc(100% - 2 * var(--slant)) 100%, 0 100%); }
+    .arr { padding-left: calc(var(--slant) * 2) !important; }
+  }
+</style>

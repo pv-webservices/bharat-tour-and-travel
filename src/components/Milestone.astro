@@ -1,0 +1,12 @@
+---
+/** Indian highway kilometre stone: yellow cap, white body. Used wherever the site states a rate or a step. */
+interface Props { cap: string; value: string; unit?: string; class?: string }
+const { cap, value, unit, class: className } = Astro.props;
+---
+<div class:list={['stone', className]}><span class="cap">{cap}</span><strong>{value}</strong>{unit && <span class="unit">{unit}</span>}</div>
+<style>
+  .stone { --w: 6.4rem; width: var(--w); display: grid; justify-items: center; text-align: center; color: var(--navy); background: var(--white); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 6px 6px; padding-bottom: 0.55rem; box-shadow: var(--shadow-sm), inset 0 0 0 1px rgb(16 29 55 / 0.1); }
+  .cap { width: 100%; padding: calc(var(--w) * 0.2) 0.35rem 0.3rem; background: var(--amber); border-radius: calc(var(--w) / 2) calc(var(--w) / 2) 0 0; font: 700 0.95rem/1.2 var(--font-display); }
+  strong { font: 800 calc(var(--w) * 0.36)/1.15 var(--font-display); padding-top: 0.25rem; }
+  .unit { font: 600 0.92rem/1.2 var(--font-body); }
+</style>

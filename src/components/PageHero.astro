@@ -1,0 +1,64 @@
+---
+/** Inner-page hero: solid colour panel cut at the logo's angle, beside an untouched, fully sharp photo. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  heading: string;
+  lead: string;
+  crumbs: { label: string; href: string }[];
+  /** WhatsApp link; omit to hide the buttons. */
+  enquiry?: string;
+  tone?: 'indigo' | 'navy' | 'amber' | 'sand';
+  /** Photo focal point. */
+  position?: string;
+}
+const { image, alt, heading, lead, crumbs, enquiry, tone = 'indigo', position = '70% 50%' } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...crumbs];
+const dark = tone === 'indigo' || tone === 'navy';
+---
+<section class:list={['page-hero', tone, { 'on-dark': dark }]}>
+  <div class="panel">
+    <div class="copy enter">
+      <nav aria-label="Breadcrumb"><ol role="list">{trail.map((crumb, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{crumb.label}</span> : <a href={crumb.href}>{crumb.label}</a>}</li>)}</ol></nav>
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+      {enquiry && (
+        <div class="btn-row">
+          <a class:list={['btn', tone === 'amber' ? 'btn-navy' : 'btn-amber', { invert: dark }]} href={enquiry} target="_blank" rel="noopener"><Icon name="whatsapp" />Enquire on WhatsApp</a>
+          <a class:list={['btn btn-outline call', { 'on-light': !dark }]} href={site.phones[0].href}><Icon name="phone" />{site.phones[0].label}</a>
+        </div>
+      )}
+      <slot />
+    </div>
+  </div>
+  <div class="media"><Image src={image} alt={alt} widths={[480, 800, 1100, 1536]} sizes="(max-width: 899px) 100vw, 58vw" loading="eager" fetchpriority="high" style={`object-position:${position}`} /></div>
+</section>
+<style>
+  .page-hero { position: relative; overflow: hidden; background: var(--bg); }
+  .indigo { --bg: var(--indigo); } .navy { --bg: var(--navy); } .amber { --bg: var(--amber); } .sand { --bg: var(--sand); }
+  .panel { padding: 1.4rem var(--gutter) 2rem; }
+  h1 { font-size: var(--step-page); }
+  .lead { margin-block: 0.9rem 1.5rem; }
+  .invert { --fill: var(--white); --fill-text: var(--navy); }
+  ol { display: flex; flex-wrap: wrap; font-size: 0.98rem; font-weight: 500; margin-bottom: 0.9rem; }
+  li + li::before { content: '/'; margin-inline: 0.55rem; opacity: 0.6; }
+  li a, li span { display: inline-block; padding-block: 0.4rem; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .media { position: relative; }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  /* The fixed bar already carries the call button on phones. */
+  @media (max-width: 639px) { .call { display: none; } }
+  @media (max-width: 899px) {
+    .media { aspect-ratio: 5 / 4; max-height: 32rem; width: 100%; clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); margin-top: -0.5rem; }
+  }
+  @media (min-width: 900px) {
+    .page-hero { min-height: clamp(30rem, 72vh, 44rem); display: grid; }
+    .panel { width: 50%; display: grid; align-items: center; padding: 3rem calc(var(--slant) + 0.5rem) 3rem max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+    .lead { max-width: 30rem; }
+    .media { position: absolute; inset: 0 0 0 calc(50% - var(--slant)); clip-path: polygon(calc(var(--slant) * 2) 0, 100% 0, 100% 100%, 0 100%); }
+  }
+</style>

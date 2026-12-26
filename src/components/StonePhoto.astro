@@ -1,0 +1,20 @@
+---
+/** Roadside photo with a real rate set as live text on the blank kilometre stone. */
+import { Image } from 'astro:assets';
+import stone from '../assets/img/milestone-road.webp';
+interface Props { cap: string; value: string; unit: string; class?: string; eager?: boolean }
+const { cap, value, unit, class: className, eager = false } = Astro.props;
+---
+<figure class:list={['stone-photo', className]}>
+  <Image src={stone} alt="Kilometre stone beside a highway curving towards green hills" widths={[480, 800, 1200, 1536]} sizes="(max-width: 899px) 100vw, 56vw" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+  <figcaption><span>{cap}</span><strong>{value}</strong><em>{unit}</em></figcaption>
+</figure>
+<style>
+  .stone-photo { position: relative; container-type: inline-size; aspect-ratio: 3 / 2; overflow: hidden; }
+  img { width: 100%; height: 100%; object-fit: cover; }
+  /* Matches the stone's position in the uncropped 3:2 photo. */
+  figcaption { position: absolute; left: 10.8%; width: 20.3%; top: 34%; height: 54%; display: grid; grid-template-rows: 24% auto auto 1fr; justify-items: center; text-align: center; color: #14213d; }
+  span { font: 800 3.3cqw/1.2 var(--font-display); align-self: center; }
+  strong { font: 800 8.6cqw/1.15 var(--font-display); margin-top: 3.5cqw; }
+  em { font: 700 3.6cqw/1.2 var(--font-display); }
+</style>

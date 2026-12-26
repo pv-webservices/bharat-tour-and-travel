@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logo from '../assets/img/logo.png';
+import { fullAddress, mapLink, nav, site } from '../data/site';
+import { services } from '../data/services';
+const [mailName, mailHost] = site.email.split('@');
+---
+<footer class="footer on-dark">
+  <div class="container grid">
+    <div class="brand">
+      <a class="plate" href="/" aria-label={`${site.name} home`}><Image src={logo} alt={site.name} width={230} height={51} densities={[1, 2]} format="webp" /></a>
+      <p class="muted">Taxi rentals, tempo travellers and chauffeur-driven travel from Bhopal, for city days, family trips and long roads.</p>
+    </div>
+    <address>
+      <h2>Contact</h2>
+      {site.phones.map((phone) => <a class="tel" href={phone.href}><Icon name="phone" />{phone.label}</a>)}
+      <a href={`mailto:${site.email}`}><Icon name="mail" /><span>{mailName}<wbr />@{mailHost}</span></a>
+      <a href={mapLink} target="_blank" rel="noopener"><Icon name="pin" /><span>{fullAddress}</span></a>
+    </address>
+    <nav aria-labelledby="footer-services">
+      <h2 id="footer-services">Services</h2>
+      <ul role="list">{services.map((service) => <li><a href={`/services/${service.slug}`}>{service.title}</a></li>)}</ul>
+    </nav>
+    <nav aria-labelledby="footer-pages">
+      <h2 id="footer-pages">Explore</h2>
+      <ul role="list">{nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}</ul>
+    </nav>
+  </div>
+  <div class="container base">
+    <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+    <a href="/privacy-policy">Privacy Policy</a>
+  </div>
+</footer>
+<style>
+  /* Bottom padding leaves room for the fixed call / WhatsApp bar on phones and tablets. */
+  .footer { padding-bottom: calc(var(--action-h) + env(safe-area-inset-bottom)); background: var(--navy); border-top: 6px solid var(--indigo); }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.25rem 1.5rem; padding-block: clamp(2.5rem, 5vw, 5rem) 2rem; }
+  .brand, address { grid-column: 1 / -1; }
+  .plate { display: inline-block; background: var(--white); padding: 0.9rem 1.15rem; border-radius: 12px; margin-bottom: 1rem; }
+  .plate img { width: 12.5rem; }
+  .brand p { max-width: 26rem; }
+  h2 { font-size: 1.4rem; margin-bottom: 0.5rem; color: var(--amber); }
+  a { text-decoration: none; }
+  li a { display: block; padding-block: 0.42rem; line-height: 1.35; color: var(--on-dark); transition: color var(--fast); }
+  address { display: grid; justify-items: start; gap: 0.35rem; }
+  address a { display: inline-flex; gap: 0.75rem; padding-block: 0.4rem; line-height: 1.45; color: var(--on-dark); transition: color var(--fast); overflow-wrap: anywhere; }
+  address a.tel { font: 700 1.4rem/1.3 var(--font-display); color: var(--white); }
+  address :global(svg) { width: 1.4rem; height: 1.4rem; flex: none; color: var(--amber); }
+  .grid li a:hover, address a:hover, address a.tel:hover, .base a:hover { color: var(--amber); }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; padding-block: 1.1rem; border-top: 1px solid rgb(255 255 255 / 0.18); color: var(--on-dark); font-size: 0.98rem; }
+  .base a { padding-block: 0.4rem; }
+  @media (min-width: 1040px) { .grid { grid-template-columns: 1.4fr 1.6fr 1.1fr 0.6fr; gap: 3rem clamp(2rem, 4vw, 4.5rem); } .brand, address { grid-column: auto; } }
+</style>

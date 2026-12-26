@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FleetShowcase from '../components/FleetShowcase.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import lineup from '../assets/img/fleet-lineup.webp';
+const crumbs = [{ label: 'Our Fleet', href: '/our-fleet' }];
+---
+<Base title="Our Fleet: Sedans, Innova & Tempo Travellers in Bhopal" description="See the Bharat Tour and Travels fleet: Dzire / Aura, Wagon R, Ertiga, Innova, Innova Crysta and 17 and 26-seater travellers, with per-km rates." crumbs={crumbs}>
+  <section class="top">
+    <div class="copy enter">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Our Fleet</span></nav>
+      <h1>Seven vehicles. Room for every plan.</h1>
+      <p class="lead">From a Wagon R for city errands to a 26-seater for the whole family tree.</p>
+    </div>
+    <Image src={lineup} alt="White Wagon R, Dzire, Ertiga, Innova Crysta and tempo traveller parked in a row before green hills" widths={[640, 1000, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
+  </section>
+  <FleetShowcase heading="Choose your vehicle." text="Rates shown are our published per-kilometre prices. Photographs show the vehicle model; colour, trim and exact vehicle may vary, so ask us to confirm for your date." filters grid />
+  <CtaBanner heading="Found the right one?" />
+</Base>
+<style>
+  .top { display: grid; background: var(--amber); }
+  .copy { padding: 1.4rem var(--gutter) 1.6rem; }
+  nav { font-size: 0.98rem; font-weight: 500; margin-bottom: 0.7rem; } nav a { display: inline-block; padding-block: 0.4rem; text-decoration: none; } nav a:hover { text-decoration: underline; }
+  h1 { font-size: var(--step-page); }
+  .lead { margin-top: 0.7rem; font-weight: 500; }
+  .top > :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 78%; }
+  @media (max-width: 1199px) { .top > :global(img) { aspect-ratio: 16 / 9; object-position: 50% 45%; clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); margin-top: -0.75rem; } }
+  @media (min-width: 1200px) {
+    /* The photo has open sky above the vehicles, so the heading sits there with no overlay. */
+    .top > * { grid-area: 1 / 1; }
+    .copy { z-index: 1; padding: 2.75rem var(--gutter) 0 30vw; }
+    h1 { font-size: min(3.5vw, 4.5rem); }
+    .top > :global(img) { aspect-ratio: 2.05; object-position: 50% 0; }
+  }
+</style>

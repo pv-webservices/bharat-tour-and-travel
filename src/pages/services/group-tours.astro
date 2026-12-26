@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import hero from '../../assets/img/page-group.webp';
+import friends from '../../assets/img/service-group.webp';
+import { inr, vehicleById } from '../../data/fleet';
+const sizes = [
+  { count: '4', label: 'Up to four', vehicle: vehicleById('sedan') },
+  { count: '6', label: 'Up to six', vehicle: vehicleById('ertiga') },
+  { count: '17', label: 'Up to seventeen', vehicle: vehicleById('traveller-17') },
+  { count: '26', label: 'Up to twenty-six', vehicle: vehicleById('traveller-26') },
+];
+---
+<ServicePage slug="group-tours"
+  title="Group Tours & Transportation from Bhopal"
+  description="Group transportation from Bhopal for families, friends, schools and communities. Find the right vehicle by group size, from a sedan to a 26-seater."
+  hero={{ image: hero, alt: 'Friends and family laughing together inside a tempo traveller', heading: 'Better in good company.', lead: 'Family holidays, reunions and community trips from Bhopal, with one vehicle and one plan for everybody.', position: '50% 45%' }}
+  vehicles={{ heading: 'Vehicles groups ask for.', text: 'If you are between two sizes, go up. Bags take more room than anyone expects.' }}
+  closing="Get the group moving.">
+  <section class="section">
+    <div class="container">
+      <h2>How many are coming?</h2>
+      <ul role="list" class="sizes">
+        {sizes.map(({ count, label, vehicle }) => (
+          <li><a href={`/our-fleet#${vehicle.id}`}><span class="count" aria-hidden="true">{count}</span><Image src={vehicle.image} alt="" widths={[240, 400]} sizes="(max-width: 900px) 42vw, 300px" /><span class="info"><strong>{label}</strong>{vehicle.name}, {inr(vehicle.rate)}/km</span></a></li>
+        ))}
+      </ul>
+      <p class="muted">More than twenty-six? Tell us the number and we will talk through combining vehicles.</p>
+    </div>
+  </section>
+  <section class="who">
+    <Image src={friends} alt="Four friends looking across a green valley" widths={[640, 1000, 1448]} sizes="(max-width: 900px) 100vw, 55vw" />
+    <div class="text">
+      <h2>Trips people plan with a group.</h2>
+      <ul class="ticks"><li>Three generations on one holiday</li><li>Old college friends, finally on the same date</li><li>School and college outings</li><li>Society, club and community tours</li><li>Office teams away from the office</li></ul>
+    </div>
+  </section>
+  <section class="section"><div class="container one"><h2>Choose one person to message us.</h2><p class="lead muted">Group plans change. Having one organiser share the dates, headcount, pickup points and stops keeps everyone on the same version of the plan.</p></div></section>
+</ServicePage>
+<style>
+  .sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-block: 1.4rem 1.1rem; }
+  .sizes a { position: relative; display: flex; flex-direction: column; height: 100%; background: #dfe9f6; border-radius: var(--radius); overflow: hidden; text-decoration: none; transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+  .count { padding: 0.8rem 1rem 0; font: 800 clamp(3.4rem, 2.4rem + 4vw, 6rem)/1.05 var(--font-display); color: var(--indigo); }
+  .sizes a :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 70%; }
+  .info { flex: 1; padding: 0.8rem 1rem 0.9rem; background: var(--white); font-size: 1rem; line-height: 1.4; color: var(--slate); }
+  .info strong { display: block; font: 700 1.3rem/1.25 var(--font-display); color: var(--navy); }
+  @media (hover: hover) { .sizes a:hover { transform: translateY(-5px); box-shadow: var(--shadow); } }
+  .who { background: var(--sand); display: grid; }
+  .who > :global(img) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+  .text { padding: clamp(2.25rem, 6vw, 5.5rem) var(--gutter); align-self: center; }
+  .text ul { margin-top: 0.75rem; }
+  .one { display: grid; gap: 0.8rem 4rem; }
+  @media (min-width: 900px) { .sizes { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; } .who { grid-template-columns: 1.2fr 1fr; } .one { grid-template-columns: 1fr 1.1fr; align-items: center; } }
+</style>

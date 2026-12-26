@@ -1,0 +1,66 @@
+---
+/** Vehicle cards: a swipeable row with arrow buttons, or with `grid` the full catalogue. */
+import Icon from './Icon.astro';
+import VehicleCard from './VehicleCard.astro';
+import { categories, fleet, type Vehicle } from '../data/fleet';
+interface Props { heading: string; text: string; vehicles?: Vehicle[]; filters?: boolean; tone?: 'indigo' | 'mist'; more?: boolean; grid?: boolean }
+const { heading, text, vehicles = fleet, filters = false, tone = 'mist', more = false, grid = false } = Astro.props;
+---
+<section class:list={['section fleet', tone, { 'on-dark': tone === 'indigo' }]} data-fleet>
+  <div class="container">
+    <div class="section-head"><h2>{heading}</h2><p class="muted">{text}</p></div>
+    <div class="tools">
+      {filters && (
+        <div class="filters" role="group" aria-label="Filter vehicles by type">
+          {categories.map((category) => <button type="button" data-filter={category.id} aria-pressed={category.id === 'all' ? 'true' : 'false'}>{category.label}</button>)}
+        </div>
+      )}
+      {!grid && <div class="arrows"><button type="button" aria-label="Previous vehicles" data-prev><Icon name="back" /></button><button type="button" aria-label="Next vehicles" data-next><Icon name="arrow" /></button></div>}
+    </div>
+    <p class="visually-hidden" role="status" data-filter-status></p>
+    {grid ? (
+      <ul role="list" class="catalogue">{vehicles.map((vehicle) => <li id={vehicle.id} data-category={vehicle.category}><VehicleCard vehicle={vehicle} detail /></li>)}</ul>
+    ) : (
+      <ul role="list" class="cards" tabindex="0" aria-label="Vehicles" data-track>{vehicles.map((vehicle) => <li data-category={vehicle.category}><VehicleCard vehicle={vehicle} /></li>)}</ul>
+    )}
+    <p class="note muted">Published rates. Ask us to confirm tolls, parking, taxes and driver charges with your quote. <a href="/pricing">How fares work</a></p>
+    {more && <a class="btn btn-outline more" href="/our-fleet">View the full fleet <Icon name="arrow" class="arrow" /></a>}
+  </div>
+</section>
+<style>
+  .indigo { background: var(--indigo); } .mist { background: var(--mist); }
+  .tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .filters button { min-height: 2.9rem; padding: 0.4rem 1.1rem; border: 2px solid rgb(255 255 255 / 0.35); border-radius: var(--radius-sm); background: transparent; font: 700 1.08rem/1.3 var(--font-display); transition: background-color var(--fast), color var(--fast), border-color var(--fast); }
+  .filters button:hover { border-color: var(--amber); }
+  .filters button[aria-pressed='true'] { background: var(--amber); border-color: var(--amber); color: var(--navy); }
+  .arrows { display: none; gap: 0.5rem; margin-left: auto; }
+  .fits .arrows { display: none !important; }
+  .arrows button { width: 3.1rem; height: 3.1rem; display: grid; place-items: center; border: 2px solid currentColor; border-radius: 50%; background: transparent; transition: background-color var(--fast), color var(--fast), opacity var(--fast); }
+  .arrows button:hover:not(:disabled) { background: var(--amber); border-color: var(--amber); color: var(--navy); }
+  .arrows button:disabled { opacity: 0.35; cursor: default; }
+  .arrows :global(svg) { width: 1.4rem; height: 1.4rem; }
+  .cards { --per: 1.14; --gap: 0.9rem; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - (var(--per) - 1) * var(--gap)) / var(--per)); gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; margin-inline: calc(var(--gutter) * -1); padding: 0.5rem var(--gutter) 1.5rem; scroll-padding-inline: var(--gutter); }
+  .cards::-webkit-scrollbar { display: none; }
+  li { scroll-snap-align: start; min-width: 0; }
+  li[hidden] { display: none; }
+  .catalogue { display: grid; gap: 1.1rem; padding-bottom: 1.5rem; }
+  .catalogue li { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  @media (min-width: 640px) { .catalogue { grid-template-columns: 1fr 1fr; gap: 1.4rem; } }
+  @media (min-width: 1100px) {
+    /* Seven vehicles: a row of three, then a row of four, counted over the visible cards. */
+    .catalogue { grid-template-columns: repeat(12, 1fr); }
+    .catalogue li { grid-column: span 3; }
+    .catalogue li:nth-child(-n + 3 of :not([hidden])) { grid-column: span 4; }
+  }
+  .mist .filters button { border-color: rgb(16 29 55 / 0.35); }
+  .mist .filters button[aria-pressed='true'] { background: var(--indigo); border-color: var(--indigo); color: var(--white); }
+  .note { font-size: 1rem; max-width: 52rem; }
+  .more { margin-top: 1.4rem; }
+  @media (max-width: 520px) { .more { width: 100%; } .filters button { padding-inline: 0.85rem; } }
+  @media (min-width: 640px) { .cards { --per: 2.15; --gap: 1.2rem; } .arrows { display: flex; } }
+  @media (min-width: 1100px) { .cards { --per: 3; } }
+  @media (min-width: 1500px) { .cards { --per: 4; --gap: 1.5rem; } }
+  @media (min-width: 1100px) { .cards { margin-inline: 0; padding-inline: 0; scroll-padding: 0; } }
+</style>
+<script>import '../scripts/fleet.js';</script>

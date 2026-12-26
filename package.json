@@ -1,0 +1,19 @@
+{
+  "name": "bharat-tour-and-travels",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/anek-latin": "^6.0.0",
+    "@fontsource/hind": "^6.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
+  }
+}

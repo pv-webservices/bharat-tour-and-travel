@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import RateTable from '../components/RateTable.astro';
+import StonePhoto from '../components/StonePhoto.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Faq from '../components/Faq.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { fleet, inr, minimumFare, vehicleById } from '../data/fleet';
+import { faqs } from '../data/faqs';
+import { faqSchema } from '../data/schema';
+const crumbs = [{ label: 'Pricing', href: '/pricing' }];
+const sample = vehicleById('ertiga');
+const lowest = fleet.reduce((low, vehicle) => (vehicle.rate < low.rate ? vehicle : low));
+const pricingFaqs = faqs.filter(({ q }) => /fare|book|vehicles/i.test(q));
+---
+<Base title="Taxi & Tempo Traveller Rates in Bhopal | Per KM Pricing" description="Published per-km taxi rates in Bhopal: Wagon R ₹10, sedan ₹12, Ertiga ₹14, Innova ₹15, Crysta ₹17 and travellers from ₹24, with daily minimums." crumbs={crumbs} schema={[faqSchema(pricingFaqs)]}>
+  <section class="top">
+    <div class="copy enter">
+      <nav aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Pricing</span></nav>
+      <h1>Clear rates. Confident travel.</h1>
+      <p class="lead">Two numbers decide your base fare: the rate per kilometre and the minimum kilometres for each day.</p>
+    </div>
+    <StonePhoto class="photo" cap={lowest.name} value={inr(lowest.rate)} unit="per km" eager />
+  </section>
+  <section class="section rates">
+    <div class="container"><h2>Rates for every vehicle.</h2><RateTable /></div>
+  </section>
+  <section class="section how on-dark">
+    <div class="container">
+      <h2>How a fare adds up.</h2>
+      <div class="sum" role="img" aria-label={`${inr(sample.rate)} per kilometre times ${sample.minKm} kilometres equals ${inr(minimumFare(sample))}`}>
+        <div><b>{inr(sample.rate)}</b><span>{sample.name} rate per km</span></div><i>×</i><div><b>{sample.minKm}</b><span>minimum km a day</span></div><i>=</i><div class="total"><b>{inr(minimumFare(sample))}</b><span>base fare for the day</span></div>
+      </div>
+      <div class="rules">
+        <div><h3>Drive less than the minimum</h3><p class="muted">The day is charged at the minimum kilometres shown for that vehicle.</p></div>
+        <div><h3>Drive further</h3><p class="muted">You pay the same per-kilometre rate for the actual distance.</p></div>
+        <div><h3>Ask before you book</h3><p class="muted">Tolls, parking, state taxes and driver charges depend on the trip. Ask us to list them with your quote.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="section quote"><div class="container split"><div><h2>Get a quote for your route.</h2><p class="lead muted">Send the route and date, and we will reply with availability and an estimate. Nothing is booked until we have confirmed it together.</p></div><EnquiryForm variant="full" /></div></section>
+  <section class="section"><div class="container split"><h2>Pricing questions.</h2><Faq items={pricingFaqs} /></div></section>
+  <CtaBanner />
+</Base>
+<style>
+  .top { background: var(--amber); display: grid; }
+  .copy { padding: 1.4rem var(--gutter) 1.6rem; }
+  nav { font-size: 0.98rem; font-weight: 500; margin-bottom: 0.7rem; } nav a { display: inline-block; padding-block: 0.4rem; text-decoration: none; } nav a:hover { text-decoration: underline; }
+  h1 { font-size: var(--step-page); }
+  .top .lead { margin-top: 0.8rem; font-weight: 500; }
+  .rates h2 { margin-bottom: 1.4rem; }
+  .how { background: var(--indigo); }
+  .sum { display: flex; flex-wrap: wrap; align-items: start; gap: 0.75rem clamp(1rem, 3vw, 2.75rem); margin-block: 1.5rem 2.25rem; }
+  .sum b { display: block; font: 800 clamp(2.9rem, 1.8rem + 4.4vw, 5.75rem)/1.1 var(--font-display); letter-spacing: -0.02em; }
+  .sum span { display: block; color: var(--on-dark); line-height: 1.35; } .sum i { font: 600 clamp(2.4rem, 1.6rem + 3vw, 4.2rem)/1.3 var(--font-display); color: var(--amber); }
+  .total b { color: var(--amber); }
+  .rules { display: grid; gap: 1.25rem 3rem; }
+  .rules > div { border-top: 1px solid rgb(255 255 255 / 0.28); padding-top: 1rem; } .rules h3 { margin-bottom: 0.25rem; font-size: 1.5rem; }
+  .quote { background: var(--sand); }
+  .split { display: grid; gap: 1.5rem 5rem; align-items: start; } .split .lead { margin-top: 0.8rem; }
+  @media (max-width: 560px) {
+    .sum { display: grid; grid-template-columns: auto auto auto; justify-content: start; }
+    .sum i:nth-of-type(2) { grid-column: 1; justify-self: end; padding-right: 0.2rem; } .sum .total { grid-column: 2 / -1; }
+  }
+  @media (max-width: 899px) { .top :global(.photo img) { clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); } .top :global(.photo) { margin-top: -0.75rem; } }
+  @media (min-width: 860px) { .rules { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) {
+    .top { grid-template-columns: 1fr 1.25fr; align-items: center; }
+    .copy { padding: 3rem 1rem 3rem max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+    .top :global(.photo) { clip-path: polygon(calc(var(--slant) * 2) 0, 100% 0, 100% 100%, 0 100%); }
+    .split { grid-template-columns: 1fr 1.5fr; }
+  }
+</style>

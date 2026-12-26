@@ -1,0 +1,68 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import Milestone from '../../components/Milestone.astro';
+import Icon from '../../components/Icon.astro';
+import hero from '../../assets/img/page-tempo.webp';
+import { inr, minimumFare, vehicleById } from '../../data/fleet';
+import { vehicleEnquiry } from '../../data/whatsapp.js';
+const travellers = [{ vehicle: vehicleById('traveller-17'), seats: 17, best: 'Extended families, friends and small office teams.' }, { vehicle: vehicleById('traveller-26'), seats: 26, best: 'Wedding parties, yatra groups and larger teams.' }];
+---
+<ServicePage slug="tempo-traveller"
+  title="Tempo Traveller Rental in Bhopal | 17 & 26 Seater"
+  description="Rent a 17-seater or 26-seater tempo traveller in Bhopal for family trips, pilgrimages, weddings and group travel. Published rates from ₹24/km."
+  hero={{ image: hero, alt: 'Family gathered beside a white tempo traveller at a hill viewpoint', heading: 'Everyone in one vehicle.', lead: 'Tempo travellers from Bhopal for groups who want to talk, eat and arrive together.', position: '80% 60%' }}
+  closing="Count heads, then message us.">
+  <section class="section">
+    <div class="container">
+      <h2>17 seats or 26?</h2>
+      <div class="pair">
+        {travellers.map(({ vehicle, seats, best }) => (
+          <article>
+            <div class="photo"><Image src={vehicle.image} alt={vehicle.alt} widths={[480, 720, 1100]} sizes="(max-width: 860px) 92vw, 44vw" /><Milestone class="stone" cap="per km" value={inr(vehicle.rate)} /></div>
+            <div class="body">
+              <h3>{vehicle.name}</h3>
+              <p class="muted">{best}</p>
+              <div class="seats" role="img" aria-label={`${seats} passenger seats`}>{Array.from({ length: seats }, () => <i />)}</div>
+              <dl><div><dt>Daily minimum</dt><dd>{vehicle.minKm} km</dd></div><div><dt>Day starts at</dt><dd>{inr(minimumFare(vehicle))}</dd></div></dl>
+              <a class="btn btn-amber" href={vehicleEnquiry(vehicle.name)} target="_blank" rel="noopener"><Icon name="whatsapp" />Enquire for {seats} seats</a>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="muted after">“Day starts at” is the published rate multiplied by the minimum kilometres. Tolls, parking, taxes and driver charges are confirmed with your quote.</p>
+    </div>
+  </section>
+  <section class="section why">
+    <div class="container">
+      <h2>Why one traveller beats four cars.</h2>
+      <div class="reasons">
+        <p><strong>Nobody gets lost.</strong> One route, one driver, one set of stops.</p>
+        <p><strong>The trip starts at your gate.</strong> The time on the road is time together.</p>
+        <p><strong>One fare to share.</strong> Split a single per-kilometre rate across the group.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="container tell"><h2>Help us suggest the right one.</h2><p class="lead muted">Send the number of passengers, how much luggage you are carrying, your route and any overnight stops. If you need particular features inside the vehicle, mention them and we will check for your date.</p></div></section>
+</ServicePage>
+<style>
+  .pair { display: grid; gap: 1.25rem; margin-top: 1.4rem; }
+  article { background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); }
+  .photo { position: relative; }
+  .photo > :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 65%; }
+  .photo :global(.stone) { --w: 6rem; position: absolute; left: 1rem; top: 1rem; }
+  .body { padding: clamp(1.2rem, 3vw, 2.25rem); }
+  h3 { font-size: clamp(1.8rem, 1.4rem + 1vw, 2.3rem); }
+  .seats { display: grid; grid-template-columns: repeat(13, 1fr); gap: 5px; max-width: 26rem; margin-block: 1.1rem; }
+  .seats i { aspect-ratio: 1; background: var(--indigo); border-radius: 5px 5px 2px 2px; }
+  dl { display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; margin-bottom: 1.25rem; }
+  dt { color: var(--slate); line-height: 1.3; } dd { margin: 0; font: 800 1.7rem/1.25 var(--font-display); }
+  .body .btn { width: 100%; }
+  .after { margin-top: 1.1rem; font-size: 1rem; }
+  .why { background: var(--amber); }
+  .reasons { display: grid; gap: 1.25rem 3rem; margin-top: 1.5rem; }
+  .reasons p { border-top: 3px solid var(--navy); padding-top: 0.8rem; font-weight: 500; }
+  .reasons strong { display: block; font: 800 1.55rem/1.25 var(--font-display); margin-bottom: 0.15rem; }
+  .tell { display: grid; gap: 0.8rem 4rem; }
+  @media (min-width: 860px) { .pair { grid-template-columns: 1fr 1fr; gap: 1.5rem; } .reasons { grid-template-columns: repeat(3, 1fr); } .tell { grid-template-columns: 1fr 1.2fr; } }
+</style>

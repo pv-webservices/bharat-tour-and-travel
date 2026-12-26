@@ -1,0 +1,235 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logo from '../assets/img/logo.png';
+import { fullAddress, mapLink, nav, site } from '../data/site';
+import { services } from '../data/services';
+import { generalEnquiry } from '../data/whatsapp.js';
+interface Props { path: string }
+const { path } = Astro.props;
+const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
+const current = (href: string) => (path === href ? 'page' as const : undefined);
+---
+<aside class="topbar" aria-label="Quick contact">
+  <div class="container">
+    <a class="place" href={mapLink} target="_blank" rel="noopener">
+      <span class="badge"><Icon name="pin" /></span>
+      <span class="short"><span class="area">{site.area}, </span>{site.address.locality}</span>
+      <span class="long">{site.city}</span>
+      <span class="visually-hidden">(opens map)</span>
+    </a>
+    <a class="email" href={`mailto:${site.email}`}><span class="badge"><Icon name="mail" /></span><span class="text">{site.email}</span></a>
+    {site.phones.map((phone) => <a class="phone" href={phone.href}><span class="badge"><Icon name="phone" /></span>{phone.label}</a>)}
+  </div>
+</aside>
+<header class="header">
+  <div class="bar">
+    <a class="logo" href="/" aria-label={`${site.name} home`}>
+      <Image src={logo} alt={site.name} width={236} height={52} densities={[1, 2]} format="webp" loading="eager" />
+    </a>
+    <nav class="desk" aria-label="Main">
+      <ul role="list">
+        {nav.map((item) => (
+          <li class:list={{ 'has-menu': item.hasServices }} data-dropdown={item.hasServices ? '' : undefined}>
+            <a href={item.href} aria-current={current(item.href)} class:list={{ active: isActive(item.href) }}>{item.label}</a>
+            {item.hasServices && (
+              <Fragment>
+                <button type="button" aria-expanded="false" aria-controls="services-menu" aria-label="Show services" data-dropdown-toggle><Icon name="chevron" /></button>
+                <ul role="list" id="services-menu" class="menu">
+                  {services.map((service) => (
+                    <li><a href={`/services/${service.slug}`} aria-current={current(`/services/${service.slug}`)}>
+                      <Image src={service.image} alt="" width={144} height={112} format="webp" />
+                      <span><b>{service.title}</b><small>{service.short}</small></span>
+                    </a></li>
+                  ))}
+                </ul>
+              </Fragment>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="book" href={generalEnquiry()} target="_blank" rel="noopener"><Icon name="whatsapp" />Book a Ride</a>
+    <button class="toggle" type="button" aria-haspopup="dialog" aria-controls="site-drawer" aria-label="Open menu" data-drawer-open>
+      <span class="road" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+  </div>
+</header>
+
+<dialog id="site-drawer" class="drawer" aria-label="Menu" data-drawer>
+  <div class="panel">
+    <div class="head">
+      <a href="/" aria-label={`${site.name} home`}><Image src={logo} alt={site.name} width={180} height={40} densities={[1, 2]} format="webp" /></a>
+      <button type="button" aria-label="Close menu" data-drawer-close><Icon name="close" /></button>
+    </div>
+    <nav aria-label="Mobile">
+      <ul role="list" class="links">
+        {nav.map((item) => item.hasServices ? (
+          <li>
+            <details open={isActive(item.href)}>
+              <summary class:list={{ active: isActive(item.href) }}>{item.label}<Icon name="chevron" /></summary>
+              <ul role="list" class="subs">
+                {services.map((service) => (
+                  <li><a href={`/services/${service.slug}`} aria-current={current(`/services/${service.slug}`)}><Image src={service.image} alt="" width={112} height={88} format="webp" />{service.title}</a></li>
+                ))}
+                <li><a class="all" href={item.href} aria-current={current(item.href)}>All services <Icon name="arrow" class="arrow" /></a></li>
+              </ul>
+            </details>
+          </li>
+        ) : <li><a href={item.href} aria-current={current(item.href)} class:list={{ active: isActive(item.href) }}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="foot">
+      <a class="btn btn-amber" href={generalEnquiry()} target="_blank" rel="noopener"><Icon name="whatsapp" />Book on WhatsApp</a>
+      {site.phones.map((phone) => <a class="tel" href={phone.href}><Icon name="phone" />{phone.label}</a>)}
+      <p>{fullAddress}</p>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  /* Scrolls away with the page; only the main header below it stays fixed. */
+  .topbar { background: var(--navy); color: var(--white); font-weight: 500; font-size: clamp(0.94rem, 0.55rem + 1.75vw, 1.05rem); line-height: 1.5; }
+  .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.9rem; }
+  .topbar a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; white-space: nowrap; text-decoration: none; transition: color var(--fast); }
+  .topbar .phone { font: 700 1.1em/1.5 var(--font-display); }
+  .topbar .phone + .phone, .topbar .email, .long { display: none; }
+  /* Hind sits high in its line box; nudge it level with the icons. */
+  .short, .long, .text { padding-top: 0.18em; }
+  .badge { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--amber); color: var(--navy); transition: transform var(--fast) var(--ease), background-color var(--fast); }
+  .badge :global(svg) { width: 1.1rem; height: 1.1rem; }
+  /* Solid glyphs read better than outlines at this size. */
+  .place .badge :global(path), .phone .badge :global(path) { fill: currentColor; }
+  .place .badge :global(circle) { fill: var(--amber); stroke: none; }
+  @media (max-width: 379px) { .topbar .container { gap: 0.5rem; } .topbar a { gap: 0.4rem; } .badge { width: 1.6rem; height: 1.6rem; } }
+  @media (max-width: 349px) { .area { display: none; } }
+  @media (min-width: 640px) { .topbar .phone + .phone { display: inline-flex; } .short { display: none; } .long { display: inline; } .topbar .container { gap: 1.75rem; } .place { margin-right: auto; } }
+  @media (hover: hover) { .topbar a:hover { color: var(--amber); } .topbar a:hover .badge { transform: translateY(-2px); background: var(--white); } }
+
+  .header { position: sticky; top: 0; z-index: 50; background: var(--white); box-shadow: 0 10px 30px -20px rgb(16 29 55 / 0.55); }
+  /* The road line from the logo: drawn once while the page loads. */
+  .header::after { content: ''; position: absolute; inset: auto 0 -4px; height: 4px; background: repeating-linear-gradient(90deg, var(--amber) 0 26px, var(--navy) 26px 40px); }
+  .bar { position: relative; display: flex; align-items: center; height: var(--header-h); padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2)); }
+  .logo { flex: none; padding-block: 0.4rem; }
+  .logo img { width: clamp(10.25rem, 15vw, 14.5rem); height: auto; }
+
+  .desk, .book { display: none; }
+
+  .toggle { margin-left: auto; align-self: stretch; width: 5.75rem; border: 0; padding: 0 0 0 0.9rem; display: grid; place-items: center; background: var(--indigo); clip-path: polygon(1.5rem 0, 100% 0, 100% 100%, 0 100%); transition: background-color var(--fast); }
+  .toggle:hover, .toggle:active { background: var(--navy); }
+  .toggle:focus-visible { outline-offset: -10px; }
+  /* Menu icon: a road seen from above, two edges and a dashed centre line. */
+  .road { display: grid; gap: 7px; width: 2.1rem; }
+  .road i { height: 4px; border-radius: 2px; background: var(--white); }
+  .road i:nth-child(2) { background: repeating-linear-gradient(90deg, var(--amber) 0 9px, transparent 9px 12.4px); }
+
+  .drawer { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(88vw, 25rem); max-width: none; height: 100%; height: 100dvh; max-height: none; padding: 0; border: 0; background: var(--indigo); color: var(--white); overflow: hidden; }
+  .drawer::backdrop { background: rgb(10 18 36 / 0.72); }
+  .panel { height: 100%; display: flex; flex-direction: column; }
+  .head { flex: none; display: flex; align-items: center; justify-content: space-between; height: var(--header-h); padding-left: 1.25rem; background: var(--white); border-bottom: 4px solid var(--amber); }
+  .head img { width: 9.75rem; height: auto; }
+  .head button { align-self: stretch; width: 4.5rem; border: 0; background: var(--amber); color: var(--navy); display: grid; place-items: center; padding-left: 0.6rem; clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 0 100%); }
+  .head button:focus-visible { outline: 3px solid var(--navy); outline-offset: -9px; }
+  .head button :global(svg) { width: 1.9rem; height: 1.9rem; stroke-width: 2.6; }
+  .drawer nav { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: 0.5rem 1.25rem 1rem; }
+  .links > li { border-bottom: 1px solid rgb(255 255 255 / 0.18); }
+  .links > li > a, summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.65rem; font: 700 1.6rem/1.25 var(--font-display); text-decoration: none; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { width: 2.4rem; height: 2.4rem; padding: 0.45rem; border-radius: 50%; background: rgb(255 255 255 / 0.14); transition: transform 0.3s var(--ease), background-color var(--fast), color var(--fast); stroke-width: 2.4; }
+  details[open] summary :global(svg) { transform: rotate(180deg); background: var(--amber); color: var(--navy); }
+  .links .active { color: var(--amber); }
+  .links > li > a.active::after { content: ''; width: 2.6rem; height: 5px; background: repeating-linear-gradient(90deg, var(--amber) 0 11px, transparent 11px 15.5px); }
+  .subs { padding-bottom: 0.9rem; display: grid; gap: 0.35rem; }
+  .subs a { display: flex; align-items: center; gap: 0.9rem; min-height: 3.25rem; padding: 0.3rem 0.8rem 0.3rem 0.3rem; border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.09); font-weight: 500; font-size: 1.08rem; line-height: 1.3; text-decoration: none; }
+  .subs a:active, .subs a[aria-current] { background: var(--white); color: var(--navy); }
+  .subs img { width: 3.5rem; height: 2.75rem; object-fit: cover; border-radius: 7px; flex: none; }
+  .subs .all { background: none; color: var(--amber); font-weight: 600; padding-left: 0.3rem; }
+  .subs .all[aria-current] { background: none; color: var(--amber); }
+  .subs :global(.arrow) { width: 1.2rem; }
+  .foot { flex: none; padding: 1rem 1.25rem calc(1.1rem + env(safe-area-inset-bottom)); background: var(--indigo-deep); display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem 0.75rem; }
+  .foot .btn { grid-column: 1 / -1; --fill: var(--white); --fill-text: var(--navy); }
+  .tel { display: flex; align-items: center; gap: 0.45rem; min-height: 2.75rem; font-weight: 600; font-size: 1rem; white-space: nowrap; text-decoration: none; }
+  .tel :global(svg) { width: 1.2rem; flex: none; color: var(--amber); }
+  .foot p { grid-column: 1 / -1; font-size: 0.92rem; line-height: 1.45; color: var(--on-dark); }
+  @media (max-height: 640px) { .foot p { display: none; } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .header::after { animation: road-in 0.9s var(--ease) backwards; }
+    .drawer[open] { animation: drawer-in 0.34s var(--ease); }
+    .drawer[open]::backdrop { animation: fade-in 0.3s; }
+    .drawer.closing { animation: drawer-in 0.22s ease-in reverse forwards; }
+    .drawer.closing::backdrop { animation: fade-in 0.22s reverse forwards; }
+    .drawer[open] .links > li { animation: item-in 0.4s calc(0.08s + var(--n, 0) * 0.04s) var(--ease) backwards; }
+    .links > li:nth-child(2) { --n: 1; } .links > li:nth-child(3) { --n: 2; } .links > li:nth-child(4) { --n: 3; } .links > li:nth-child(5) { --n: 4; } .links > li:nth-child(6) { --n: 5; }
+  }
+  @keyframes road-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes drawer-in { from { transform: translateX(100%); } }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes item-in { from { opacity: 0; transform: translateX(28px); } }
+
+  @media (min-width: 1081px) {
+    .place { margin-right: 0; }
+    .topbar .email { display: inline-flex; margin-right: auto; }
+    .toggle { display: none; }
+    .desk { display: block; margin-left: auto; margin-right: clamp(1rem, 2.5vw, 2.5rem); }
+    .desk > ul { display: flex; gap: clamp(0.1rem, 0.6vw, 0.7rem); }
+    .desk > ul > li { position: relative; display: flex; align-items: center; }
+    .desk > ul > li > a { position: relative; padding: 0.7rem 0.75rem; font: 700 1.2rem/1.4 var(--font-display); text-decoration: none; }
+    .desk > ul > li > a::after { content: ''; position: absolute; inset: auto 0.75rem 0.3rem; height: 4px; background: repeating-linear-gradient(90deg, var(--amber) 0 11px, transparent 11px 15px); clip-path: inset(0 100% 0 0); transition: clip-path 0.35s var(--ease); }
+    .desk > ul > li > a:hover::after, .desk > ul > li > a.active::after { clip-path: inset(0); }
+    .has-menu > button { width: 2rem; height: 2.75rem; margin-left: -0.55rem; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+    .has-menu > button :global(svg) { width: 1.35rem; height: 1.35rem; stroke-width: 2.6; color: var(--amber-ink); transition: transform var(--fast) var(--ease); }
+    .has-menu:hover > button :global(svg), .has-menu.open > button :global(svg) { transform: rotate(180deg); }
+    .menu { position: absolute; top: calc(100% + 1.1rem); left: 50%; width: 45rem; margin-left: -22.5rem; padding: 0.9rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.3rem; background: var(--white); border-top: 5px solid var(--amber); border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity var(--fast), transform 0.28s var(--ease), visibility var(--fast); }
+    .menu::before { content: ''; position: absolute; inset: -2rem 0 auto; height: 2rem; }
+    .has-menu:hover .menu, .has-menu.open .menu { opacity: 1; visibility: visible; transform: none; }
+    .menu a { display: flex; align-items: center; gap: 0.95rem; padding: 0.55rem; border-radius: var(--radius-sm); text-decoration: none; transition: background-color var(--fast); }
+    .menu a:hover, .menu a[aria-current] { background: var(--sand); }
+    .menu img { width: 4.5rem; height: 3.5rem; object-fit: cover; border-radius: 8px; flex: none; }
+    .menu b { display: block; font: 700 1.15rem/1.25 var(--font-display); }
+    .menu small { display: block; font-size: 0.9rem; line-height: 1.35; color: var(--slate); }
+    .book { position: relative; isolation: isolate; align-self: stretch; display: flex; align-items: center; gap: 0.65rem; padding: 0 clamp(1.75rem, 3vw, 3.5rem) 0 clamp(3rem, 4vw, 4.25rem); background: var(--amber); font: 800 1.25rem/1.3 var(--font-display); text-decoration: none; white-space: nowrap; clip-path: polygon(1.9rem 0, 100% 0, 100% 100%, 0 100%); transition: color var(--fast); }
+    .book::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--indigo); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+    .book:hover { color: var(--white); } .book:hover::before { transform: scaleX(1); }
+    .book:focus-visible { outline: 3px solid var(--navy); outline-offset: -12px; }
+    .book :global(svg) { width: 1.7rem; height: 1.7rem; }
+  }
+</style>
+
+<script>
+  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]')!;
+  const dropdownToggle = dropdown.querySelector<HTMLButtonElement>('[data-dropdown-toggle]')!;
+  const setDropdown = (open: boolean) => {
+    dropdown.classList.toggle('open', open);
+    dropdownToggle.setAttribute('aria-expanded', String(open));
+  };
+  dropdownToggle.addEventListener('click', () => setDropdown(!dropdown.classList.contains('open')));
+  dropdown.addEventListener('focusout', (event) => {
+    if (!dropdown.contains(event.relatedTarget as Node)) setDropdown(false);
+  });
+  dropdown.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !dropdown.classList.contains('open')) return;
+    setDropdown(false);
+    dropdownToggle.focus();
+  });
+
+  // A native modal dialog: always on top, traps focus and works from any scroll position.
+  const drawer = document.querySelector<HTMLDialogElement>('[data-drawer]')!;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const CLOSE_MS = 220;
+  const finishClose = () => { drawer.classList.remove('closing'); drawer.close(); };
+  const closeDrawer = () => {
+    if (!drawer.open || drawer.classList.contains('closing')) return;
+    if (reducedMotion.matches) { finishClose(); return; }
+    drawer.classList.add('closing');
+    setTimeout(finishClose, CLOSE_MS);
+  };
+  document.querySelector('[data-drawer-open]')!.addEventListener('click', () => drawer.showModal());
+  drawer.querySelector('[data-drawer-close]')!.addEventListener('click', closeDrawer);
+  drawer.addEventListener('cancel', (event) => { event.preventDefault(); closeDrawer(); });
+  drawer.addEventListener('click', (event) => {
+    const clickedLink = (event.target as Element).closest('a');
+    if (event.target === drawer || clickedLink) closeDrawer();
+  });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (event) => { if (event.matches && drawer.open) finishClose(); });
+</script>

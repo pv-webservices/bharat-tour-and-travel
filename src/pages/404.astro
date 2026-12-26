@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import StonePhoto from '../components/StonePhoto.astro';
+---
+<Base title="Page not found | Bharat Tour and Travels" description="This page could not be found." noindex>
+  <section>
+    <div class="copy">
+      <h1>Wrong turn.</h1>
+      <p class="lead muted">This page does not exist, or it has moved. Here is the way back.</p>
+      <div class="btn-row"><a class="btn btn-amber" href="/">Go to the homepage <Icon name="arrow" class="arrow" /></a><a class="btn btn-outline on-light" href="/contact">Contact us</a></div>
+    </div>
+    <StonePhoto cap="Page" value="404" unit="not found" eager />
+  </section>
+</Base>
+<style>
+  section { display: grid; align-items: center; background: var(--sand); }
+  .copy { padding: 2.5rem var(--gutter); }
+  h1 { font-size: var(--step-page); } .lead { margin-block: 0.7rem 1.4rem; }
+  @media (min-width: 900px) { section { grid-template-columns: 1fr 1.25fr; } }
+</style>

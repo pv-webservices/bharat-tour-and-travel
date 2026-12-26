@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import lake from '../assets/img/about-lake.webp';
+import chauffeur from '../assets/img/about-chauffeur.webp';
+import family from '../assets/img/family-trip.webp';
+import { services } from '../data/services';
+import { generalEnquiry } from '../data/whatsapp.js';
+const crumbs = [{ label: 'About', href: '/about-us' }];
+const values = [
+  { icon: 'driver', title: 'Professional drivers', text: 'Someone who knows the road takes care of the driving, so you can look out of the window.' },
+  { icon: 'car', title: 'Well-maintained vehicles', text: 'Cars and travellers kept clean and ready for the distance ahead.' },
+  { icon: 'clock', title: 'On-time service', text: 'We plan around your departure, not ours.' },
+  { icon: 'tag', title: 'Transparent pricing', text: 'Per-kilometre rates and daily minimums are published here for you to check.' },
+] as const;
+---
+<Base title="About Bharat Tour and Travels | Bhopal Travel Company" description="Bharat Tour and Travels is a Bhopal travel company offering chauffeur-driven cars, tempo travellers and private transport for families, groups and businesses." crumbs={crumbs}>
+  <PageHero image={lake} alt="Road curving beside the Upper Lake in Bhopal at dawn" heading="Rooted in Bhopal. Ready for the road." lead="We are a Bhopal travel company, providing chauffeur-driven cars and tempo travellers for local days and long journeys." crumbs={crumbs} enquiry={generalEnquiry()} position="75% 60%" />
+  <section class="section">
+    <div class="container story">
+      <Image src={chauffeur} alt="Driver standing beside a white Innova Crysta on a tree-lined road" widths={[400, 700, 1000]} sizes="(max-width: 900px) 92vw, 42vw" />
+      <div class="text">
+        <h2>A journey is more than the distance.</h2>
+        <p class="lead">Bharat Tour and Travels arranges private road travel from Bhopal: a taxi for the afternoon, a car for a family function in another city, or a traveller for a group of twenty-six.</p>
+        <p class="muted">People rarely remember the kilometres. They remember whether the car came when it was meant to, whether their parents were comfortable, and whether the price was the one they were told. Those are the things we work on.</p>
+        <p class="promise"><span>Your journey.</span> <span>Our responsibility.</span></p>
+      </div>
+    </div>
+  </section>
+  <section class="section values on-dark">
+    <div class="container">
+      <h2>What you can expect from us.</h2>
+      <ul role="list">{values.map((value) => <li><Icon name={value.icon} /><div><h3>{value.title}</h3><p class="muted">{value.text}</p></div></li>)}</ul>
+    </div>
+  </section>
+  <section class="wide">
+    <Image src={family} alt="Family loading luggage into an Ertiga in the morning" widths={[720, 1100, 1536]} sizes="(max-width: 900px) 100vw, 58vw" />
+    <div class="offer">
+      <h2>What we do</h2>
+      <ul role="list">{services.map((service) => <li><a href={`/services/${service.slug}`}>{service.title}<Icon name="arrow" class="arrow" /></a></li>)}</ul>
+    </div>
+  </section>
+  <CtaBanner heading="Let’s plan your journey." />
+</Base>
+<style>
+  .story { display: grid; gap: 1.75rem 5rem; align-items: center; }
+  .story > :global(img) { width: 100%; border-radius: var(--radius); aspect-ratio: 5 / 5.2; object-fit: cover; object-position: 50% 35%; }
+  .text { display: grid; gap: 1.1rem; }
+  .text .lead, .text .muted { max-width: 44rem; }
+  .promise { justify-self: start; background: var(--amber); padding: 0.7rem 1.75rem 0.55rem 1.1rem; font: 800 clamp(1.3rem, 1.1rem + 1vw, 2rem)/1.25 var(--font-display); clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%); }
+  .promise span { display: inline-block; }
+  .values { background: var(--navy); }
+  .values ul { display: grid; gap: 1.5rem 4rem; margin-top: 1.75rem; }
+  .values li { display: grid; grid-template-columns: auto 1fr; gap: 1.1rem; }
+  .values :global(svg) { width: 3.75rem; height: 3.75rem; padding: 0.8rem; border-radius: 14px; background: var(--amber); color: var(--navy); }
+  .values h3 { font-size: 1.6rem; }
+  .values p { max-width: 30rem; }
+  .wide { display: grid; background: var(--sand); }
+  .wide > :global(img) { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 3 / 2; }
+  .offer { padding: clamp(2.25rem, 5vw, 5rem) var(--gutter); }
+  .offer ul { margin-top: 0.75rem; }
+  .offer a { display: flex; justify-content: space-between; align-items: center; padding-block: 0.8rem; border-bottom: 1px solid #d9cfbd; text-decoration: none; font: 700 1.35rem/1.3 var(--font-display); transition: color var(--fast), padding var(--fast) var(--ease); }
+  .offer a:hover { color: var(--amber-ink); }
+  .offer :global(svg) { width: 1.4rem; height: 1.4rem; stroke-width: 2.4; color: var(--amber-ink); transition: transform var(--fast) var(--ease); }
+  @media (min-width: 760px) { .values ul { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .story { grid-template-columns: 0.85fr 1.15fr; } .wide { grid-template-columns: 1.35fr 1fr; } .wide > :global(img) { aspect-ratio: auto; } }
+</style>

@@ -1,0 +1,43 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FleetShowcase from '../components/FleetShowcase.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { serviceBySlug } from '../data/services';
+import { vehicleById } from '../data/fleet';
+import { serviceSchema } from '../data/schema';
+import { serviceEnquiry } from '../data/whatsapp.js';
+type Hero = Pick<ComponentProps<typeof PageHero>, 'image' | 'alt' | 'heading' | 'lead' | 'tone' | 'position'>;
+interface Props { slug: string; title: string; description: string; hero: Hero; vehicles?: { heading: string; text: string }; closing: string }
+const { slug, title, description, hero, vehicles, closing } = Astro.props;
+const service = serviceBySlug(slug);
+const enquiry = serviceEnquiry(service.enquiry);
+const crumbs = [{ label: 'Services', href: '/services' }, { label: service.title, href: `/services/${slug}` }];
+---
+<Base title={title} description={description} crumbs={crumbs} schema={[serviceSchema(service, description)]}>
+  <PageHero {...hero} crumbs={crumbs} enquiry={enquiry} />
+  <slot />
+  {vehicles && <FleetShowcase vehicles={service.vehicles.map(vehicleById)} {...vehicles} />}
+  <section class="section">
+    <div class="container">
+      <div class="head"><h2>Related services</h2><a class="text-link" href="/services">All services <Icon name="arrow" class="arrow" /></a></div>
+      <div class="grid">{service.related.map(serviceBySlug).map((item) => <ServiceCard service={item} sizes="(max-width: 700px) 40vw, 480px" class="row" />)}</div>
+    </div>
+  </section>
+  <CtaBanner heading={closing} href={enquiry} />
+</Base>
+<style>
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 0.25rem 2rem; margin-bottom: 1.4rem; }
+  .grid { display: grid; gap: 0.9rem; }
+  @media (max-width: 699px) {
+    /* Compact rows on phones: photo beside the text. */
+    .grid :global(.row) { display: grid; grid-template-columns: 38% 1fr; }
+    .grid :global(.row p) { display: none; }
+    .grid :global(.row .body) { align-content: center; }
+    .grid :global(.row .photo img) { aspect-ratio: 5 / 4; }
+  }
+  @media (min-width: 700px) { .grid { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+</style>

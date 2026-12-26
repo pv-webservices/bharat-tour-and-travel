@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import Icon from '../../components/Icon.astro';
+import hero from '../../assets/img/wedding-arrival.webp';
+import car from '../../assets/img/service-wedding.webp';
+const moments = [
+  { title: 'Guests arrive', text: 'Station and airport pickups for relatives coming in over several days.', vehicle: 'Sedan or Ertiga' },
+  { title: 'Haldi and mehndi', text: 'Short runs between homes, hotels and the venue while the house is full.', vehicle: 'Ertiga or Innova' },
+  { title: 'The baraat', text: 'A car for the couple or close family, and travellers for everyone dancing behind.', vehicle: 'Innova Crysta and travellers' },
+  { title: 'Vidaai and farewell', text: 'A calm drive home for the couple, and departures for guests the next morning.', vehicle: 'Innova Crysta or sedan' },
+];
+---
+<ServicePage slug="wedding-transportation"
+  title="Wedding Car & Guest Transportation in Bhopal"
+  description="Wedding transportation in Bhopal: cars for the couple and family, and 17 and 26-seater travellers for guests and the baraat. Enquire on WhatsApp."
+  hero={{ image: hero, alt: 'Decorated white Dzire and a guest traveller arriving at a wedding venue at dusk', heading: 'Everyone there for the pheras.', lead: 'Cars and tempo travellers in Bhopal for the couple, the family and every guest on the list.', tone: 'navy', position: '85% 70%' }}
+  vehicles={{ heading: 'Cars for the family, travellers for the guests.', text: 'Most weddings need a mix. Share your guest list by day and we will suggest one.' }}
+  closing="Save the date with us.">
+  <section class="section">
+    <div class="container">
+      <h2>Travel for every function.</h2>
+      <ol role="list" class="moments">{moments.map((moment) => <li><h3>{moment.title}</h3><p class="muted">{moment.text}</p><p class="use"><Icon name="car" />{moment.vehicle}</p></li>)}</ol>
+    </div>
+  </section>
+  <section class="list">
+    <Image src={car} alt="Innova Crysta with marigold garlands outside a lit wedding venue" widths={[480, 800, 1200]} sizes="(max-width: 899px) 100vw, 55vw" />
+    <div class="text">
+      <h2>Start with the guest list.</h2>
+      <p class="lead muted">Send us four things and we can begin planning.</p>
+      <ul class="ticks"><li>Function dates and venues</li><li>Guests to be moved each day</li><li>Arrival times at the station or airport</li><li>Whether you would like the couple’s car decorated</li></ul>
+      <p class="muted">Decoration and vehicle availability depend on your date and are confirmed when you enquire.</p>
+    </div>
+  </section>
+</ServicePage>
+<style>
+  .moments { display: grid; gap: 0.9rem; margin-top: 1.4rem; }
+  .moments li { display: flex; flex-direction: column; background: var(--white); border-radius: var(--radius); padding: 1.25rem 1.35rem; box-shadow: var(--shadow-sm); border-top: 8px solid var(--amber); }
+  .moments h3 { font-size: 1.6rem; margin-bottom: 0.2rem; }
+  .use { display: flex; align-items: center; gap: 0.6rem; margin-top: auto; padding-top: 0.8rem; font-weight: 600; }
+  .use :global(svg) { width: 1.5rem; height: 1.5rem; flex: none; color: var(--amber-ink); }
+  .list { display: grid; background: var(--sand); }
+  .list > :global(img) { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .text { padding: clamp(2.25rem, 5vw, 5rem) var(--gutter); }
+  .lead { margin-top: 0.6rem; }
+  .ticks { margin-block: 0.6rem 0.9rem; }
+  @media (min-width: 640px) { .moments { grid-template-columns: 1fr 1fr; gap: 1.25rem; } }
+  @media (min-width: 900px) { .list { grid-template-columns: 1.2fr 1fr; } .list > :global(img) { aspect-ratio: auto; } }
+  @media (min-width: 1100px) { .moments { grid-template-columns: repeat(4, 1fr); } }
+</style>

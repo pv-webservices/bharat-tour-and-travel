@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import ServicePage from '../../layouts/ServicePage.astro';
+import RouteSign from '../../components/RouteSign.astro';
+import hero from '../../assets/img/page-pilgrimage.webp';
+import temple from '../../assets/img/service-pilgrimage.webp';
+import { destinations } from '../../data/destinations';
+---
+<ServicePage slug="pilgrimage-tours"
+  title="Pilgrimage Tours from Bhopal by Car & Traveller"
+  description="Plan a pilgrimage from Bhopal to Ujjain, Omkareshwar, Char Dham, Vaishno Devi and more by car, MUV or tempo traveller. Enquire on WhatsApp."
+  hero={{ image: hero, alt: 'Temple spires and river ghats at sunrise', heading: 'Go with a quiet mind.', lead: 'Pilgrimage journeys from Bhopal at a pace that suits your parents, your children and your prayers.', tone: 'amber', position: '75% 50%' }}
+  vehicles={{ heading: 'Vehicles for families and yatra groups.', text: 'An MUV keeps a family of six together. For a mandali or several families, look at the travellers.' }}
+  closing="Which temple comes first?">
+  <section class="section">
+    <div class="container places">
+      <div class="left">
+        <h2>Tell us where you are going to pray.</h2>
+        <p class="lead muted">Have another shrine in mind, or want to combine two or three? Send the list and we will talk through the route.</p>
+        <Image src={temple} alt="Carved sandstone temple with pilgrims in the courtyard" widths={[480, 800, 1200]} sizes="(max-width: 900px) 92vw, 42vw" />
+      </div>
+      <RouteSign groups={destinations} />
+    </div>
+  </section>
+  <section class="section care on-dark">
+    <div class="container">
+      <h2>Small things worth planning.</h2>
+      <div class="cols">
+        <div><h3>Elders in the group</h3><p class="muted">Tell us if anyone needs easier seating or more frequent stops.</p></div>
+        <div><h3>Darshan times</h3><p class="muted">Share the aarti or darshan you want to reach and set the departure around it.</p></div>
+        <div><h3>Overnight stays</h3><p class="muted">Let us know where you are staying so the car and the next morning are planned.</p></div>
+      </div>
+    </div>
+  </section>
+</ServicePage>
+<style>
+  .places { display: grid; gap: 1.5rem 4rem; }
+  .left { display: flex; flex-direction: column; gap: 0.8rem; }
+  .left > :global(img) { width: 100%; flex: 1; min-height: 0; object-fit: cover; border-radius: var(--radius); aspect-ratio: 3 / 2; margin-top: 0.6rem; }
+  .care { background: var(--navy); }
+  .cols { display: grid; gap: 1.25rem 3rem; margin-top: 1.4rem; }
+  .cols h3 { font-size: 1.55rem; color: var(--amber); margin-bottom: 0.2rem; }
+  .cols > div { border-top: 1px solid rgb(255 255 255 / 0.22); padding-top: 1rem; }
+  @media (min-width: 900px) { .places { grid-template-columns: 1fr 1.1fr; } .left > :global(img) { aspect-ratio: auto; height: 0; } .cols { grid-template-columns: repeat(3, 1fr); } }
+</style>

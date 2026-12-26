@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import Icon from '../../components/Icon.astro';
+import hero from '../../assets/img/family-trip.webp';
+import { services } from '../../data/services';
+import { generalEnquiry } from '../../data/whatsapp.js';
+const crumbs = [{ label: 'Services', href: '/services' }];
+---
+<Base title="Travel & Taxi Services in Bhopal | Bharat Tour and Travels" description="Car and taxi rentals, tempo travellers, airport transfers, pilgrimage and group tours, corporate travel and wedding transportation from Bhopal." crumbs={crumbs}>
+  <PageHero image={hero} alt="Family loading bags into an Ertiga before a trip" heading="One call for every kind of trip." lead="Seven services, one fleet and one number to message. Choose what you are planning and we will take it from there." crumbs={crumbs} enquiry={generalEnquiry()} tone="sand" position="60% 50%" />
+  <section class="section">
+    <div class="container list">
+      {services.map((service) => (
+        <a href={`/services/${service.slug}`} class="row">
+          <div class="photo"><Image src={service.image} alt={service.alt} widths={[400, 700, 1000]} sizes="(max-width: 760px) 92vw, 46vw" /></div>
+          <div class="text"><h2>{service.title}</h2><p class="muted">{service.short}</p><span class="text-link">{service.cta} <Icon name="arrow" class="arrow" /></span></div>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBanner heading="Not sure which you need?" />
+</Base>
+<style>
+  .list { display: grid; gap: 1.1rem; }
+  .row { display: grid; background: var(--white); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); text-decoration: none; transition: transform 0.3s var(--ease), box-shadow 0.3s; }
+  .photo { overflow: hidden; }
+  .photo :global(img) { width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .text { padding: 1.1rem 1.25rem 0.8rem; align-self: center; }
+  h2 { font-size: clamp(1.7rem, 1.35rem + 1.6vw, 2.7rem); }
+  .muted { margin-block: 0.3rem 0.4rem; max-width: 32rem; }
+  @media (hover: hover) { .row:hover { transform: translateY(-4px); box-shadow: var(--shadow); } .row:hover img { transform: scale(1.04); } .row:hover :global(.arrow) { transform: translateX(5px); } }
+  @media (min-width: 760px) {
+    .list { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .row:first-child { grid-column: 1 / -1; grid-template-columns: 1.4fr 1fr; }
+    .row:first-child .photo :global(img) { aspect-ratio: 2.1; }
+    .text { padding: 1.4rem clamp(1.4rem, 2.5vw, 2.75rem) 1.1rem; }
+  }
+</style>

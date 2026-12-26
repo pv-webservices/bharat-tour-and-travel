@@ -1,0 +1,28 @@
+---
+/** Destinations set out like an Indian highway direction board. */
+import Icon from './Icon.astro';
+interface Place { name: string; note: string }
+interface Props { groups: { title: string; places: Place[] }[] }
+const { groups } = Astro.props;
+---
+<div class="sign">
+  {groups.map(({ title, places }) => (
+    <div class="group">
+      <h3>{title}</h3>
+      <ul role="list">{places.map((place) => <li><Icon name="arrow" /><strong>{place.name}</strong><span>{place.note}</span></li>)}</ul>
+    </div>
+  ))}
+</div>
+<style>
+  .sign { background: var(--indigo); color: var(--white); border-radius: 20px; padding: 0.45rem; box-shadow: var(--shadow); display: grid; }
+  .sign::before { content: ''; grid-area: 1 / 1 / 3 / 2; border: 3px solid var(--white); border-radius: 16px; pointer-events: none; }
+  .group { grid-column: 1; padding: 1.25rem 1.35rem 1rem; }
+  .group:nth-child(1) { grid-row: 1; } .group:nth-child(2) { grid-row: 2; padding-top: 0; }
+  h3 { display: inline-block; background: var(--amber); color: var(--navy); font-size: 1.1rem; line-height: 1.3; padding: 0.3rem 0.8rem; border-radius: 6px; margin-bottom: 0.5rem; }
+  li { display: grid; grid-template-columns: 1.7rem 1fr; gap: 0 0.8rem; align-items: center; padding-block: 0.65rem; border-bottom: 1px solid rgb(255 255 255 / 0.25); }
+  li:last-child { border-bottom: 0; }
+  li :global(svg) { width: 1.7rem; height: 1.7rem; stroke-width: 2.8; color: var(--amber); grid-row: span 2; }
+  strong { font: 700 clamp(1.5rem, 1.3rem + 0.7vw, 2rem)/1.2 var(--font-display); }
+  li span { color: var(--on-dark); line-height: 1.35; }
+  @media (min-width: 640px) { li { grid-template-columns: 1.7rem 1fr auto; } li :global(svg) { grid-row: auto; } .group { padding-inline: 2rem; } }
+</style>
