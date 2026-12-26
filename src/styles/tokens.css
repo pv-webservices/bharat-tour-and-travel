@@ -44,6 +44,6 @@
   --action-h: 4rem;
 }
 @media (max-width: 639px) {
-  :root { --step-page: clamp(1.85rem, 1.1rem + 3.8vw, 2.4rem); --step-section: clamp(1.55rem, 0.9rem + 3.2vw, 2rem); --step-card: 1.18rem; --step-lead: 1.05rem; }
+  :root { --step-page: clamp(1.85rem, 1.1rem + 3.8vw, 2.4rem); --step-section: clamp(1.55rem, 0.9rem + 3.2vw, 2rem); --step-card: 1.18rem; --step-lead: 1.05rem; --h2-scale: 0.75; }
 }
 @media (min-width: 1081px) { :root { --header-h: 5.5rem; --action-h: 0rem; } }

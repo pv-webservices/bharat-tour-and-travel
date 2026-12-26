@@ -1,37 +1,47 @@
 ---
 import Icon from './Icon.astro';
+import Stars from './Stars.astro';
 import { mapLink } from '../data/site';
 import { googleReviews } from '../data/reviews';
-const { rating, count, asOf, quotes } = googleReviews;
+const { rating, count, asOf, reviews } = googleReviews;
 const score = rating.toFixed(1);
 ---
 <section class="section reviews" aria-labelledby="reviews-title">
   <div class="container">
     <div class="summary">
       <h2 id="reviews-title">Our Google reviews.</h2>
-      <p class="score">
-        <strong>{score}</strong>
-        <span class="stars" role="img" aria-label={`Rated ${score} out of 5`}>{[1, 2, 3, 4, 5].map(() => <Icon name="star" />)}</span>
-      </p>
+      <p class="score"><strong>{score}</strong><Stars rating={rating} label={`Rated ${score} out of 5`} /></p>
       <p class="muted">From {count} reviews on our Google Business Profile, as of {asOf}.</p>
-      <a class="btn btn-navy" href={mapLink} target="_blank" rel="noopener">Read our Google reviews <Icon name="arrow" class="arrow" /></a>
     </div>
-    {quotes.length > 0 && (
-      <ul role="list" class="quotes">{quotes.map(({ name, text }) => <li><blockquote><p>{text}</p></blockquote><p class="name">{name}, on Google</p></li>)}</ul>
-    )}
+    <ul role="list" class="cards">
+      {reviews.map(({ name, stars, text }) => (
+        <li class:list={{ long: text && text.length > 120 }}>
+          <p class="name">{name}</p>
+          <Stars rating={stars} label={`${stars} out of 5 stars`} />
+          {text && <blockquote><p>{text}</p></blockquote>}
+          <p class="source muted">{text ? 'Google review' : 'Google rating'}</p>
+        </li>
+      ))}
+    </ul>
+    <a class="btn btn-navy" href={mapLink} target="_blank" rel="noopener">See us on Google <Icon name="arrow" class="arrow" /></a>
   </div>
 </section>
 <style>
   .reviews { background: var(--white); }
-  .container { display: grid; gap: 2rem 5rem; align-items: center; }
-  .summary { display: grid; gap: 0.8rem; justify-items: center; text-align: center; }
-  .score { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1rem; }
+  .container { display: grid; gap: 1.75rem; justify-items: center; }
+  .summary { display: grid; gap: 0.6rem; justify-items: center; text-align: center; }
+  .score { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem 1rem; --star: 1.8rem; }
   strong { font: 800 clamp(2.6rem, 2rem + 2vw, 4rem)/1.1 var(--font-display); }
-  .stars { display: flex; gap: 0.2rem; color: var(--amber); }
-  .stars :global(svg) { width: 1.8rem; height: 1.8rem; }
-  .quotes { display: grid; gap: 1rem; }
-  li { background: var(--mist); border-radius: var(--radius); padding: 1.4rem; }
-  .name { margin-top: 0.7rem; font-weight: 600; }
+  .cards { display: grid; gap: 1rem; width: 100%; }
+  li { display: flex; flex-direction: column; gap: 0.6rem; background: var(--mist); border-radius: var(--radius); padding: 1.3rem 1.4rem; }
+  .name { font: 700 1.2rem/1.3 var(--font-display); }
+  blockquote p { line-height: 1.55; }
+  .source { margin-top: auto; font-size: 0.95rem; }
   @media (max-width: 520px) { .btn { width: 100%; } }
-  @media (min-width: 760px) { .quotes { grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); } }
+  @media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } .long { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) {
+    /* The full-length review stands tall on the left, the four short ones in a square beside it. */
+    .cards { grid-template-columns: 1.5fr 1fr 1fr; }
+    .long { grid-column: 1; grid-row: span 2; }
+  }
 </style>
