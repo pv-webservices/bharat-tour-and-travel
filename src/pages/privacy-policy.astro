@@ -1,26 +1,29 @@
 ---
 import Base from '../layouts/Base.astro';
 import { fullAddress, site } from '../data/site';
+import { pageWhatsApp } from '../data/pages';
 const crumbs = [{ label: 'Privacy Policy', href: '/privacy-policy' }];
 ---
-<Base title="Privacy Policy | Bharat Tour and Travels" description="How the Bharat Tour and Travels website handles enquiry details, WhatsApp messages, phone calls, email and the embedded Google map." crumbs={crumbs}>
+<Base title="Privacy Policy | Bharat Tour and Travels" description="How the Bharat Tour and Travels website handles enquiry details, WhatsApp messages, phone calls, visitor statistics and the embedded Google map." crumbs={crumbs}>
   <article class="container">
     <h1>Privacy Policy</h1>
     <p class="lead muted">This page explains what happens to the information you give us through this website.</p>
     <h2>The enquiry form</h2>
-    <p>The form asks for your pickup location, destination, travel date and vehicle type. On some pages you can also add your name and a note. This website does not store those details or send them to a server of ours. When you press “Get a Quote”, your browser places them in a WhatsApp message addressed to us. We receive it only if you choose to send it.</p>
-    <h2>WhatsApp, phone and email</h2>
-    <p>When you message, call or email us, we receive your contact details and whatever you tell us. We use them to answer your enquiry and coordinate your journey. WhatsApp and your email or phone provider handle those communications under their own privacy terms.</p>
+    <p>The form asks for your pickup location, destination, travel date and vehicle type. On some pages you can also add your name and a note. This website does not store those details or send them to a server of ours. When you press “Get a Quote”, your browser places them in a WhatsApp message addressed to us and opens WhatsApp.</p>
+    <h2>Opening WhatsApp</h2>
+    <p>A WhatsApp button, or the “Get a Quote” button, takes you to WhatsApp, a service of Meta. The prefilled message is part of the link, so it passes to WhatsApp when the chat opens. You control whether to press Send. We receive it only if you do.</p>
+    <h2>WhatsApp messages and phone calls</h2>
+    <p>When you message or call us, we receive your phone number and whatever you tell us. We use them to answer your enquiry and coordinate your journey. WhatsApp and your phone provider handle those communications under their own privacy terms.</p>
     <h2>Google Maps</h2>
     <p>Our Contact page shows a map from Google. When the map loads, Google receives technical information such as your IP address and may set cookies under its own privacy policy. The map does not load on other pages.</p>
     <h2>Cookies and tracking</h2>
-    <p>This website sets no advertising or analytics cookies of its own.</p>
+    <p>This website sets no advertising or analytics cookies of its own. Our hosting provider, Cloudflare, may add its Web Analytics script, which measures page visits and loading speed without cookies. The details you type into the enquiry form are not sent to it.</p>
     <h2>Hosting</h2>
     <p>The company hosting this website may keep standard technical logs, such as IP addresses and pages requested, to run and protect the service.</p>
     <h2>Questions and requests</h2>
     <p>To ask about information you have shared with us, or to request that we correct or delete it, contact us:</p>
     <address>
-      <a href={`mailto:${site.email}`}>{site.email}</a><br />
+      <a href={pageWhatsApp(Astro.url.pathname)} target="_blank" rel="noopener">WhatsApp us</a><br />
       {site.phones.map((phone, i) => <Fragment>{i > 0 && ' / '}<a href={phone.href}>{phone.label}</a></Fragment>)}<br />
       {fullAddress}
     </address>

@@ -9,12 +9,12 @@ import CtaBanner from '../components/CtaBanner.astro';
 import { serviceBySlug } from '../data/services';
 import { vehicleById } from '../data/fleet';
 import { serviceSchema } from '../data/schema';
-import { serviceEnquiry } from '../data/whatsapp.js';
+import { pageWhatsApp } from '../data/pages';
 type Hero = Pick<ComponentProps<typeof PageHero>, 'image' | 'alt' | 'heading' | 'lead' | 'tone' | 'position'>;
 interface Props { slug: string; title: string; description: string; hero: Hero; vehicles?: { heading: string; text: string }; closing: string }
 const { slug, title, description, hero, vehicles, closing } = Astro.props;
 const service = serviceBySlug(slug);
-const enquiry = serviceEnquiry(service.enquiry);
+const enquiry = pageWhatsApp(Astro.url.pathname);
 const crumbs = [{ label: 'Services', href: '/services' }, { label: service.title, href: `/services/${slug}` }];
 ---
 <Base title={title} description={description} crumbs={crumbs} schema={[serviceSchema(service, description)]}>

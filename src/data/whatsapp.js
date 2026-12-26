@@ -1,23 +1,21 @@
 import { site } from './site.ts';
 
+/** Digits only, international format, as wa.me requires. */
+export const normalizeNumber = (number) => String(number).replace(/\D/g, '');
+
 /**
  * Build a wa.me link carrying a pre-filled message.
  * @param {string} message
  * @param {string} [number]
  */
 export function whatsappUrl(message, number = site.whatsapp) {
-  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${normalizeNumber(number)}?text=${encodeURIComponent(message)}`;
 }
 
-export const generalEnquiry = () =>
-  whatsappUrl(`Hello ${site.name}, I would like to enquire about a journey. Please share availability and estimated pricing.`);
+const CLOSING = 'Please share availability and estimated pricing.';
+const greet = (topic) => `Hello ${site.name}, I would like to enquire about ${topic}.`;
 
-export const vehicleEnquiry = (vehicle) =>
-  whatsappUrl(
-    `Hello ${site.name}, I would like to enquire about a vehicle.\n\nVehicle: ${vehicle}\n\nPlease share availability and estimated pricing.`,
-  );
+export const vehicleEnquiry = (vehicle) => whatsappUrl(`${greet('a vehicle')}\n\nVehicle: ${vehicle}\n\n${CLOSING}`);
 
-export const serviceEnquiry = (service) =>
-  whatsappUrl(
-    `Hello ${site.name}, I would like to enquire about ${service}.\n\nPlease share availability and estimated pricing.`,
-  );
+/** Enquiry from a page: what it is about, and which page it came from. */
+export const pageEnquiry = ({ topic, page }) => whatsappUrl(`${greet(topic)} (From the ${page} page)\n\n${CLOSING}`);

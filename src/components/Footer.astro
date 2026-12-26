@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import logo from '../assets/img/logo.png';
-import { fullAddress, mapLink, nav, site } from '../data/site';
+import logo from '../assets/img/brand/logo.png';
+import { credit, fullAddress, mapLink, nav, site } from '../data/site';
 import { services } from '../data/services';
-const [mailName, mailHost] = site.email.split('@');
+import { pageWhatsApp } from '../data/pages';
+const whatsapp = pageWhatsApp(Astro.url.pathname);
 ---
 <footer class="footer on-dark">
   <div class="container grid">
@@ -15,7 +16,7 @@ const [mailName, mailHost] = site.email.split('@');
     <address>
       <h2>Contact</h2>
       {site.phones.map((phone) => <a class="tel" href={phone.href}><Icon name="phone" />{phone.label}</a>)}
-      <a href={`mailto:${site.email}`}><Icon name="mail" /><span>{mailName}<wbr />@{mailHost}</span></a>
+      <a href={whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp us</span></a>
       <a href={mapLink} target="_blank" rel="noopener"><Icon name="pin" /><span>{fullAddress}</span></a>
     </address>
     <nav aria-labelledby="footer-services">
@@ -30,6 +31,7 @@ const [mailName, mailHost] = site.email.split('@');
   <div class="container base">
     <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
     <a href="/privacy-policy">Privacy Policy</a>
+    <p>Designed &amp; Developed by <a href={credit.url} target="_blank" rel="noopener">{credit.name}</a></p>
   </div>
 </footer>
 <style>
@@ -50,5 +52,6 @@ const [mailName, mailHost] = site.email.split('@');
   .grid li a:hover, address a:hover, address a.tel:hover, .base a:hover { color: var(--amber); }
   .base { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.25rem 2rem; padding-block: 1.1rem; border-top: 1px solid rgb(255 255 255 / 0.18); color: var(--on-dark); font-size: 0.98rem; }
   .base a { padding-block: 0.4rem; }
+  .base p a { display: inline-block; color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
   @media (min-width: 1040px) { .grid { grid-template-columns: 1.4fr 1.6fr 1.1fr 0.6fr; gap: 3rem clamp(2rem, 4vw, 4.5rem); } .brand, address { grid-column: auto; } }
 </style>

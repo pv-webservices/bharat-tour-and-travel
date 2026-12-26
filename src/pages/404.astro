@@ -2,13 +2,17 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import StonePhoto from '../components/StonePhoto.astro';
+import { nav, site } from '../data/site';
+import { pageWhatsApp } from '../data/pages';
+const sections = nav.filter((item) => item.href !== '/');
 ---
 <Base title="Page not found | Bharat Tour and Travels" description="This page could not be found." noindex>
   <section>
     <div class="copy">
       <h1>Wrong turn.</h1>
       <p class="lead muted">This page does not exist, or it has moved. Here is the way back.</p>
-      <div class="btn-row"><a class="btn btn-amber" href="/">Go to the homepage <Icon name="arrow" class="arrow" /></a><a class="btn btn-outline on-light" href="/contact">Contact us</a></div>
+      <div class="btn-row"><a class="btn btn-amber" href="/">Go to the homepage <Icon name="arrow" class="arrow" /></a><a class="btn btn-navy" href={pageWhatsApp(Astro.url.pathname)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp us</a><a class="btn btn-outline on-light" href={site.phones[0].href}><Icon name="phone" />{site.phones[0].label}</a></div>
+      <nav aria-label="Main sections"><h2>Or try one of these</h2><ul role="list">{sections.map((item) => <li><a class="text-link" href={item.href}>{item.label}</a></li>)}</ul></nav>
     </div>
     <StonePhoto cap="Page" value="404" unit="not found" eager />
   </section>
@@ -17,5 +21,7 @@ import StonePhoto from '../components/StonePhoto.astro';
   section { display: grid; align-items: center; background: var(--sand); }
   .copy { padding: 2.5rem var(--gutter); }
   h1 { font-size: var(--step-page); } .lead { margin-block: 0.7rem 1.4rem; }
+  h2 { font-size: 1.3rem; margin-top: 1.75rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
   @media (min-width: 900px) { section { grid-template-columns: 1fr 1.25fr; } }
 </style>

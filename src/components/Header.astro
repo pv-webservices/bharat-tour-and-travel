@@ -1,14 +1,15 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import logo from '../assets/img/logo.png';
+import logo from '../assets/img/brand/logo.png';
 import { fullAddress, mapLink, nav, site } from '../data/site';
 import { services } from '../data/services';
-import { generalEnquiry } from '../data/whatsapp.js';
+import { pageWhatsApp } from '../data/pages';
 interface Props { path: string }
 const { path } = Astro.props;
 const isActive = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`));
 const current = (href: string) => (path === href ? 'page' as const : undefined);
+const whatsapp = pageWhatsApp(path);
 ---
 <aside class="topbar" aria-label="Quick contact">
   <div class="container">
@@ -18,7 +19,6 @@ const current = (href: string) => (path === href ? 'page' as const : undefined);
       <span class="long">{site.city}</span>
       <span class="visually-hidden">(opens map)</span>
     </a>
-    <a class="email" href={`mailto:${site.email}`}><span class="badge"><Icon name="mail" /></span><span class="text">{site.email}</span></a>
     {site.phones.map((phone) => <a class="phone" href={phone.href}><span class="badge"><Icon name="phone" /></span>{phone.label}</a>)}
   </div>
 </aside>
@@ -49,7 +49,7 @@ const current = (href: string) => (path === href ? 'page' as const : undefined);
         ))}
       </ul>
     </nav>
-    <a class="book" href={generalEnquiry()} target="_blank" rel="noopener"><Icon name="whatsapp" />Book a Ride</a>
+    <a class="book" href={whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" />Book a Ride</a>
     <button class="toggle" type="button" aria-haspopup="dialog" aria-controls="site-drawer" aria-label="Open menu" data-drawer-open>
       <span class="road" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
@@ -80,7 +80,7 @@ const current = (href: string) => (path === href ? 'page' as const : undefined);
       </ul>
     </nav>
     <div class="foot">
-      <a class="btn btn-amber" href={generalEnquiry()} target="_blank" rel="noopener"><Icon name="whatsapp" />Book on WhatsApp</a>
+      <a class="btn btn-amber" href={whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" />Book on WhatsApp</a>
       {site.phones.map((phone) => <a class="tel" href={phone.href}><Icon name="phone" />{phone.label}</a>)}
       <p>{fullAddress}</p>
     </div>
@@ -93,9 +93,9 @@ const current = (href: string) => (path === href ? 'page' as const : undefined);
   .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.9rem; }
   .topbar a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; white-space: nowrap; text-decoration: none; transition: color var(--fast); }
   .topbar .phone { font: 700 1.1em/1.5 var(--font-display); }
-  .topbar .phone + .phone, .topbar .email, .long { display: none; }
+  .topbar .phone + .phone, .long { display: none; }
   /* Hind sits high in its line box; nudge it level with the icons. */
-  .short, .long, .text { padding-top: 0.18em; }
+  .short, .long { padding-top: 0.18em; }
   .badge { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--amber); color: var(--navy); transition: transform var(--fast) var(--ease), background-color var(--fast); }
   .badge :global(svg) { width: 1.1rem; height: 1.1rem; }
   /* Solid glyphs read better than outlines at this size. */
@@ -168,8 +168,6 @@ const current = (href: string) => (path === href ? 'page' as const : undefined);
   @keyframes item-in { from { opacity: 0; transform: translateX(28px); } }
 
   @media (min-width: 1081px) {
-    .place { margin-right: 0; }
-    .topbar .email { display: inline-flex; margin-right: auto; }
     .toggle { display: none; }
     .desk { display: block; margin-left: auto; margin-right: clamp(1rem, 2.5vw, 2.5rem); }
     .desk > ul { display: flex; gap: clamp(0.1rem, 0.6vw, 0.7rem); }

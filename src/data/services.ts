@@ -1,11 +1,11 @@
 import type { ImageMetadata } from 'astro';
-import carTaxi from '../assets/img/service-car-taxi.webp';
-import tempo from '../assets/img/service-tempo.webp';
-import airport from '../assets/img/service-airport.webp';
-import pilgrimage from '../assets/img/service-pilgrimage.webp';
-import group from '../assets/img/service-group.webp';
-import corporate from '../assets/img/service-corporate.webp';
-import wedding from '../assets/img/service-wedding.webp';
+import carTaxi from '../assets/img/services/service-car-taxi.webp';
+import tempo from '../assets/img/services/service-tempo.webp';
+import airport from '../assets/img/services/service-airport.webp';
+import pilgrimage from '../assets/img/services/service-pilgrimage.webp';
+import group from '../assets/img/services/service-group.webp';
+import corporate from '../assets/img/services/service-corporate.webp';
+import wedding from '../assets/img/services/service-wedding.webp';
 
 export interface Service {
   slug: string;

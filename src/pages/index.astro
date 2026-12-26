@@ -12,19 +12,19 @@ import Milestone from '../components/Milestone.astro';
 import Steps from '../components/Steps.astro';
 import Faq from '../components/Faq.astro';
 import CtaBanner from '../components/CtaBanner.astro';
-import heroWide from '../assets/img/hero-lake.webp';
-import heroTall from '../assets/img/hero-tall.webp';
-import highway from '../assets/img/story-highway.webp';
-import chauffeur from '../assets/img/about-chauffeur.webp';
+import heroWide from '../assets/img/editorial/hero-lake.webp';
+import heroTall from '../assets/img/editorial/hero-tall.webp';
+import highway from '../assets/img/editorial/story-highway.webp';
+import chauffeur from '../assets/img/editorial/about-chauffeur.webp';
 import { services } from '../data/services';
 import { fleet, inr } from '../data/fleet';
 import { destinations } from '../data/destinations';
 import { faqs } from '../data/faqs';
 import { faqSchema } from '../data/schema';
-import { generalEnquiry } from '../data/whatsapp.js';
+import { pageWhatsApp } from '../data/pages';
 
-const tall = await getImage({ src: heroTall, widths: [480, 750, 1024], format: 'webp', quality: 82 });
-const wide = await getImage({ src: heroWide, widths: [900, 1300, 1536], format: 'webp', quality: 82 });
+const tall = await getImage({ src: heroTall, widths: [480, 750, 1024], format: 'webp', quality: 68 });
+const wide = await getImage({ src: heroWide, widths: [900, 1300, 1536], format: 'webp', quality: 72 });
 const lowest = fleet.reduce((low, vehicle) => (vehicle.rate < low.rate ? vehicle : low));
 
 const trust = [
@@ -73,7 +73,7 @@ const steps = [
         <h1><span>Your journey.</span> <span class="gold">Our responsibility.</span></h1>
         <p class="lead">Taxi rentals, tempo travellers and private travel from Bhopal across India.</p>
         <div class="btn-row">
-          <a class="btn btn-amber" href={generalEnquiry()} target="_blank" rel="noopener"><Icon name="whatsapp" />Book on WhatsApp</a>
+          <a class="btn btn-amber" href={pageWhatsApp(Astro.url.pathname)} target="_blank" rel="noopener"><Icon name="whatsapp" />Book on WhatsApp</a>
           <a class="btn second" href="/our-fleet">Explore Our Fleet <Icon name="arrow" class="arrow" /></a>
         </div>
       </div>

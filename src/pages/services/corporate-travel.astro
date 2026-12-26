@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import ServicePage from '../../layouts/ServicePage.astro';
-import hero from '../../assets/img/page-corporate.webp';
-import cabin from '../../assets/img/service-corporate.webp';
+import hero from '../../assets/img/pages/page-corporate.webp';
+import cabin from '../../assets/img/services/service-corporate.webp';
 const uses = [
   { title: 'Client visits', text: 'Collect a guest from the airport or station and take them to your office, site or hotel.' },
   { title: 'Meetings across the city', text: 'One car for the day, so the gap between appointments is time to prepare.' },
@@ -28,7 +28,7 @@ const uses = [
       <Image src={cabin} alt="Business traveller seated in the rear of a car, looking out of the window" widths={[480, 800, 1200]} sizes="(max-width: 860px) 92vw, 46vw" />
       <div>
         <h2>A good brief gets a good quote.</h2>
-        <p class="lead muted">Send these on WhatsApp or by email and we can respond to the whole requirement at once.</p>
+        <p class="lead muted">Send these on WhatsApp and we can respond to the whole requirement at once.</p>
         <ul class="ticks"><li>Dates and reporting times</li><li>Pickup points and stops</li><li>Number of guests and vehicles</li><li>Name and number of the person travelling</li><li>Any billing details your accounts team needs</li></ul>
       </div>
     </div>

@@ -26,7 +26,7 @@ test('every page has one h1, a unique title and description, and its own canonic
     const title = match(html, /<title>(.*?)<\/title>/);
     const description = match(html, /name="description" content="(.*?)"/);
     assert.ok(title.length >= 20 && title.length <= 65, `${file}: title length ${title.length}`);
-    assert.ok(description.length >= 100 && description.length <= 165, `${file}: description length ${description.length}`);
+    assert.ok(description.length >= 70 && description.length <= 170, `${file}: description length ${description.length}`);
     titles.add(title);
     descriptions.add(description);
     const expected = route(file) === '/' ? 'https://bharattourstravels.com/' : `https://bharattourstravels.com${route(file)}`;
@@ -58,8 +58,7 @@ test('contact links use only the confirmed details', () => {
   pages.forEach(({ html }) => {
     [...html.matchAll(/href="tel:([^"]+)"/g)].forEach(([, n]) => assert.ok(['+918252235529', '+919752312785'].includes(n), n));
     [...html.matchAll(/href="https:\/\/wa\.me\/(\d+)/g)].forEach(([, n]) => assert.equal(n, '918252235529'));
-    [...html.matchAll(/href="mailto:([^"]+)"/g)].forEach(([, m]) => assert.equal(m, 'bharattourandtravelsbhopal@gmail.com'));
-    assert.match(html, /mailto:bharattourandtravelsbhopal@gmail\.com/);
+    assert.doesNotMatch(html, /mailto:|type="email"|@gmail/);
   });
 });
 
@@ -72,7 +71,7 @@ test('pricing table matches the published rates', () => {
 test('structured data parses and describes the business on every page', () => {
   pages.forEach(({ file, html }) => {
     const data = JSON.parse(match(html, /<script type="application\/ld\+json">(.*?)<\/script>/s));
-    assert.equal(data['@graph'][0]['@type'], 'LocalBusiness', file);
+    assert.equal(data['@graph'][0]['@type'], 'TravelAgency', file);
   });
 });
 

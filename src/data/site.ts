@@ -10,7 +10,6 @@ export const site = {
     { label: '+91 82522 35529', href: 'tel:+918252235529' },
     { label: '+91 97523 12785', href: 'tel:+919752312785' },
   ],
-  email: 'bharattourandtravelsbhopal@gmail.com',
   address: {
     street: 'P5, Quality Paradise Colony, Near Danish Square, Kolar Road, Kolar',
     locality: 'Bhopal',
@@ -27,6 +26,8 @@ const mapQuery = encodeURIComponent(
 );
 export const mapLink = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
 export const mapEmbed = `https://www.google.com/maps?q=${mapQuery}&z=15&output=embed`;
+
+export const credit = { name: 'Sitecraf', url: 'https://sitecraf.com/' };
 
 export const nav = [
   { label: 'Home', href: '/' },

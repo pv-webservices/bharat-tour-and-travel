@@ -3,7 +3,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ActionBar from '../components/ActionBar.astro';
 import { site } from '../data/site';
-import { businessSchema, breadcrumbSchema, toJsonLd } from '../data/schema';
+import { businessSchema, breadcrumbSchema, websiteSchema, toJsonLd } from '../data/schema';
+import { normalizePath } from '../data/pages';
 import displayFont from '@fontsource-variable/anek-latin/files/anek-latin-latin-wght-normal.woff2?url';
 import bodyFont from '@fontsource/hind/files/hind-latin-400-normal.woff2?url';
 import '../styles/global.css';
@@ -16,9 +17,9 @@ interface Props {
   noindex?: boolean;
 }
 const { title, description, crumbs = [], schema = [], noindex = false } = Astro.props;
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1');
+const path = normalizePath(Astro.url.pathname);
 const canonical = new URL(path, site.url).href;
-const graph = [businessSchema, ...(crumbs.length ? [breadcrumbSchema(crumbs)] : []), ...schema];
+const graph = [businessSchema, websiteSchema, ...(crumbs.length ? [breadcrumbSchema(crumbs)] : []), ...schema];
 const image = `${site.url}/og-image.jpg`;
 ---
 <!doctype html>
@@ -28,21 +29,31 @@ const image = `${site.url}/og-image.jpg`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#203b78" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {!noindex && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="White Innova Crysta beside the Upper Lake in Bhopal at sunrise" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content="White Innova Crysta beside the Upper Lake in Bhopal at sunrise" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" is:inline set:html={toJsonLd(graph)} />

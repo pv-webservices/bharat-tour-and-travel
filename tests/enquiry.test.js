@@ -26,6 +26,16 @@ test('builds the message in the agreed format', () => {
   );
 });
 
+test('enforces lengths and real dates on programmatic values', () => {
+  const errors = validateEnquiry({ ...valid, pickup: 'a', destination: 'x'.repeat(121), date: '2027-02-30', name: 'n'.repeat(81), notes: 'n'.repeat(601) }, today);
+  assert.deepEqual(Object.keys(errors), ['pickup', 'destination', 'date', 'name', 'notes']);
+  assert.equal(validateEnquiry({ ...valid, date: 'tomorrow' }, today).date, FIELD_ERRORS.date);
+});
+
+test('names the source page when given', () => {
+  assert.match(buildEnquiryMessage(valid, 'X', 'Contact'), /journey\. \(From the Contact page\)/);
+});
+
 test('includes name and notes only when given', () => {
   const message = buildEnquiryMessage({ ...valid, name: 'Asha', notes: ' 2 bags ' }, 'X');
   assert.match(message, /Name: Asha\n\nNotes: 2 bags/);

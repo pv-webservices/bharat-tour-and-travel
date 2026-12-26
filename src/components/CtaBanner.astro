@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
-import sunset from '../assets/img/cta-sunset.webp';
+import sunset from '../assets/img/editorial/cta-sunset.webp';
 import { site } from '../data/site';
-import { generalEnquiry } from '../data/whatsapp.js';
+import { pageWhatsApp } from '../data/pages';
 interface Props { heading?: string; href?: string }
-const { heading = 'Ready to hit the road?', href = generalEnquiry() } = Astro.props;
+const { heading = 'Ready to hit the road?', href = pageWhatsApp(Astro.url.pathname) } = Astro.props;
 ---
 <section class="cta">
   <Image src={sunset} alt="" widths={[640, 1100, 1672]} sizes="100vw" />

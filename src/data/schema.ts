@@ -4,7 +4,7 @@ import type { Service } from './services';
 const businessId = `${site.url}/#business`;
 
 export const businessSchema = {
-  '@type': 'LocalBusiness',
+  '@type': 'TravelAgency',
   '@id': businessId,
   name: site.name,
   url: site.url,
@@ -12,7 +12,6 @@ export const businessSchema = {
   image: `${site.url}/og-image.jpg`,
   description: 'Taxi rentals, car rentals, tempo travellers and chauffeur-driven travel from Bhopal.',
   telephone: site.phones.map((phone) => phone.href.replace('tel:', '')),
-  email: site.email,
   areaServed: [{ '@type': 'City', name: 'Bhopal' }, { '@type': 'Country', name: 'India' }],
   address: {
     '@type': 'PostalAddress',
@@ -22,6 +21,15 @@ export const businessSchema = {
     postalCode: site.address.postalCode,
     addressCountry: site.address.country,
   },
+};
+
+export const websiteSchema = {
+  '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
+  url: `${site.url}/`,
+  name: site.name,
+  inLanguage: 'en-IN',
+  publisher: { '@id': businessId },
 };
 
 export const breadcrumbSchema = (crumbs: { label: string; href: string }[]) => ({

@@ -1,11 +1,11 @@
 import type { ImageMetadata } from 'astro';
-import sedan from '../assets/img/fleet-sedan.webp';
-import wagonr from '../assets/img/fleet-wagonr.webp';
-import ertiga from '../assets/img/fleet-ertiga.webp';
-import innova from '../assets/img/fleet-innova.webp';
-import crysta from '../assets/img/fleet-crysta.webp';
-import traveller17 from '../assets/img/fleet-traveller-17.webp';
-import traveller26 from '../assets/img/fleet-traveller-26.webp';
+import sedan from '../assets/img/fleet/fleet-sedan.webp';
+import wagonr from '../assets/img/fleet/fleet-wagonr.webp';
+import ertiga from '../assets/img/fleet/fleet-ertiga.webp';
+import innova from '../assets/img/fleet/fleet-innova.webp';
+import crysta from '../assets/img/fleet/fleet-crysta.webp';
+import traveller17 from '../assets/img/fleet/fleet-traveller-17.webp';
+import traveller26 from '../assets/img/fleet/fleet-traveller-26.webp';
 
 export const categories = [
   { id: 'all', label: 'All Vehicles' },

@@ -4,11 +4,11 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBanner from '../components/CtaBanner.astro';
 import Icon from '../components/Icon.astro';
-import lake from '../assets/img/about-lake.webp';
-import chauffeur from '../assets/img/about-chauffeur.webp';
-import family from '../assets/img/family-trip.webp';
+import lake from '../assets/img/editorial/about-lake.webp';
+import chauffeur from '../assets/img/editorial/about-chauffeur.webp';
+import family from '../assets/img/editorial/family-trip.webp';
 import { services } from '../data/services';
-import { generalEnquiry } from '../data/whatsapp.js';
+import { pageWhatsApp } from '../data/pages';
 const crumbs = [{ label: 'About', href: '/about-us' }];
 const values = [
   { icon: 'driver', title: 'Professional drivers', text: 'Someone who knows the road takes care of the driving, so you can look out of the window.' },
@@ -18,7 +18,7 @@ const values = [
 ] as const;
 ---
 <Base title="About Bharat Tour and Travels | Bhopal Travel Company" description="Bharat Tour and Travels is a Bhopal travel company offering chauffeur-driven cars, tempo travellers and private transport for families, groups and businesses." crumbs={crumbs}>
-  <PageHero image={lake} alt="Road curving beside the Upper Lake in Bhopal at dawn" heading="Rooted in Bhopal. Ready for the road." lead="We are a Bhopal travel company, providing chauffeur-driven cars and tempo travellers for local days and long journeys." crumbs={crumbs} enquiry={generalEnquiry()} position="75% 60%" />
+  <PageHero image={lake} alt="Road curving beside the Upper Lake in Bhopal at dawn" heading="Rooted in Bhopal. Ready for the road." lead="We are a Bhopal travel company, providing chauffeur-driven cars and tempo travellers for local days and long journeys." crumbs={crumbs} enquiry={pageWhatsApp(Astro.url.pathname)} position="75% 60%" />
   <section class="section">
     <div class="container story">
       <Image src={chauffeur} alt="Driver standing beside a white Innova Crysta on a tree-lined road" widths={[400, 700, 1000]} sizes="(max-width: 900px) 92vw, 42vw" />

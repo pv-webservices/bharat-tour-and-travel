@@ -6,7 +6,7 @@ interface Props { service: Service; sizes?: string; class?: string }
 const { service, sizes = '(max-width: 700px) 46vw, 380px', class: className } = Astro.props;
 ---
 <a class:list={['card', className]} href={`/services/${service.slug}`}>
-  <div class="photo"><Image src={service.image} alt={service.alt} widths={[240, 400, 640, 960]} sizes={sizes} /></div>
+  <div class="photo"><Image src={service.image} alt={service.alt} widths={[200, 320, 400, 560, 720, 960]} sizes={sizes} /></div>
   <div class="body">
     <h3>{service.title}</h3>
     <p>{service.short}</p>

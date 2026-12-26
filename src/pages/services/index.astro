@@ -4,13 +4,13 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBanner from '../../components/CtaBanner.astro';
 import Icon from '../../components/Icon.astro';
-import hero from '../../assets/img/family-trip.webp';
+import hero from '../../assets/img/editorial/family-trip.webp';
 import { services } from '../../data/services';
-import { generalEnquiry } from '../../data/whatsapp.js';
+import { pageWhatsApp } from '../../data/pages';
 const crumbs = [{ label: 'Services', href: '/services' }];
 ---
 <Base title="Travel & Taxi Services in Bhopal | Bharat Tour and Travels" description="Car and taxi rentals, tempo travellers, airport transfers, pilgrimage and group tours, corporate travel and wedding transportation from Bhopal." crumbs={crumbs}>
-  <PageHero image={hero} alt="Family loading bags into an Ertiga before a trip" heading="One call for every kind of trip." lead="Seven services, one fleet and one number to message. Choose what you are planning and we will take it from there." crumbs={crumbs} enquiry={generalEnquiry()} tone="sand" position="60% 50%" />
+  <PageHero image={hero} alt="Family loading bags into an Ertiga before a trip" heading="One call for every kind of trip." lead="Seven services, one fleet and one number to message. Choose what you are planning and we will take it from there." crumbs={crumbs} enquiry={pageWhatsApp(Astro.url.pathname)} tone="sand" position="60% 50%" />
   <section class="section">
     <div class="container list">
       {services.map((service) => (
