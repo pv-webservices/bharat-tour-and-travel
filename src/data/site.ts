@@ -10,6 +10,7 @@ export const site = {
     { label: '+91 82522 35529', href: 'tel:+918252235529' },
     { label: '+91 97523 12785', href: 'tel:+919752312785' },
   ],
+  email: 'bharattourandtravelsbhopal@gmail.com',
   address: {
     street: 'P5, Quality Paradise Colony, Near Danish Square, Kolar Road, Kolar',
     locality: 'Bhopal',

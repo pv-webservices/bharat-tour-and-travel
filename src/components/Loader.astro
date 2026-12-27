@@ -1,0 +1,35 @@
+---
+/**
+ * Opening screen, once per visit: covers the page until the main photo is ready, never longer than
+ * MAX_MS. Without JavaScript, or with reduced motion, it never appears.
+ */
+---
+<div class="loader" aria-hidden="true">
+  <span class="brand">BHARAT</span>
+  <span class="road"><i></i></span>
+</div>
+<script is:inline>
+  (function () {
+    var MAX_MS = 2500;
+    var root = document.documentElement;
+    if (!root.classList.contains('loading')) return;
+    var done = function () { root.classList.remove('loading'); };
+    setTimeout(done, MAX_MS);
+    document.addEventListener('DOMContentLoaded', function () {
+      var photo = document.querySelector('main img[fetchpriority="high"]');
+      if (!photo || photo.complete) return done();
+      photo.addEventListener('load', done);
+      photo.addEventListener('error', done);
+    });
+  })();
+</script>
+<style is:global>
+  .loader { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 1.1rem; background: var(--white); visibility: hidden; opacity: 0; pointer-events: none; transition: opacity 0.25s, visibility 0.25s; }
+  .loading .loader { visibility: visible; opacity: 1; pointer-events: auto; transition: none; }
+  .loader .brand { font: 800 1.75rem/1.2 var(--font-display); color: var(--navy); }
+  .loader .road { width: 8rem; height: 5px; border-radius: 3px; overflow: hidden; }
+  /* Only moves while the screen is up, and moves with transform so it never repaints the page. */
+  .loader i { display: block; width: calc(100% + 38px); height: 100%; margin-left: -38px; background: repeating-linear-gradient(90deg, var(--amber) 0 24px, var(--navy) 24px 38px); }
+  .loading .loader i { animation: drive 0.55s linear infinite; }
+  @keyframes drive { to { transform: translateX(38px); } }
+</style>

@@ -5,6 +5,7 @@ import { join } from 'node:path';
 const DIST = 'dist';
 const ORIGIN = 'https://bharattourstravels.com';
 const WHATSAPP = '918252235529';
+const EMAIL = 'bharattourandtravelsbhopal@gmail.com';
 const PHONES = ['+918252235529', '+919752312785'];
 const ICONS = ['favicon.ico', 'favicon.svg', 'favicon-48x48.png', 'favicon-96x96.png', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png', 'site.webmanifest', 'og-image.jpg'];
 
@@ -97,7 +98,8 @@ function checkPage(page) {
     report(file, 'JSON-LD does not parse');
   }
 
-  if (/mailto:|type="email"|formsubmit|[\w.+-]+@[\w-]+\.(com|in|org|net)\b/i.test(html)) report(file, 'email reference');
+  if (/type="email"|formsubmit/i.test(html)) report(file, 'email form field or service');
+  for (const [found] of html.matchAll(/[\w.+-]+@[\w-]+\.(?:com|in|org|net)\b/gi)) if (found !== EMAIL) report(file, `unconfirmed email ${found}`);
   if (!html.includes('href="https://sitecraf.com/"')) report(file, 'footer credit missing');
   checkLinks(page);
 }

@@ -19,6 +19,7 @@ const whatsapp = pageWhatsApp(path);
       <span class="long">{site.city}</span>
       <span class="visually-hidden">(opens map)</span>
     </a>
+    <a class="email" href={`mailto:${site.email}`}><span class="badge"><Icon name="mail" /></span><span class="text">{site.email}</span></a>
     {site.phones.map((phone) => <a class="phone" href={phone.href}><span class="badge"><Icon name="phone" /></span>{phone.label}</a>)}
   </div>
 </aside>
@@ -93,9 +94,9 @@ const whatsapp = pageWhatsApp(path);
   .topbar .container { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.9rem; }
   .topbar a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.9rem; white-space: nowrap; text-decoration: none; transition: color var(--fast); }
   .topbar .phone { font: 700 1.1em/1.5 var(--font-display); }
-  .topbar .phone + .phone, .long { display: none; }
+  .topbar .phone + .phone, .topbar .email, .long { display: none; }
   /* Hind sits high in its line box; nudge it level with the icons. */
-  .short, .long { padding-top: 0.18em; }
+  .short, .long, .text { padding-top: 0.18em; }
   .badge { flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--amber); color: var(--navy); transition: transform var(--fast) var(--ease), background-color var(--fast); }
   .badge :global(svg) { width: 1.1rem; height: 1.1rem; }
   /* Solid glyphs read better than outlines at this size. */
@@ -168,6 +169,8 @@ const whatsapp = pageWhatsApp(path);
   @keyframes item-in { from { opacity: 0; transform: translateX(28px); } }
 
   @media (min-width: 1081px) {
+    .place { margin-right: 0; }
+    .topbar .email { display: inline-flex; margin-right: auto; }
     .toggle { display: none; }
     .desk { display: block; margin-left: auto; margin-right: clamp(1rem, 2.5vw, 2.5rem); }
     .desk > ul { display: flex; gap: clamp(0.1rem, 0.6vw, 0.7rem); }

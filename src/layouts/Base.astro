@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ActionBar from '../components/ActionBar.astro';
+import Loader from '../components/Loader.astro';
 import { site } from '../data/site';
 import { businessSchema, breadcrumbSchema, websiteSchema, toJsonLd } from '../data/schema';
 import { normalizePath } from '../data/pages';
@@ -27,6 +28,13 @@ const image = `${site.url}/og-image.jpg`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      // Show the opening screen on the first page of a visit only.
+      try {
+        if (!sessionStorage.getItem('seen') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('loading');
+        sessionStorage.setItem('seen', '1');
+      } catch (e) {}
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
@@ -60,6 +68,7 @@ const image = `${site.url}/og-image.jpg`;
     <slot name="head" />
   </head>
   <body>
+    <Loader />
     <a class="skip-link" href="#main">Skip to content</a>
     <Header path={path} />
     <main id="main"><slot /></main>

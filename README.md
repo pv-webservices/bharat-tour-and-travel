@@ -39,7 +39,7 @@ tests/
 
 ## Contact buttons
 
-Enquiries go through WhatsApp or a phone call only. The site has no email and no server that receives enquiries.
+Enquiries go through WhatsApp or a phone call. The email address is shown as a plain contact link; there is no email form or email service, and no server receives enquiries.
 
 - WhatsApp number (digits only, with country code) and call numbers: `src/data/site.ts`.
 - Message shown for each page: `src/data/pages.ts` and the `enquiry` field in `src/data/services.ts`.

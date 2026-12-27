@@ -23,7 +23,7 @@ const { heading = 'Ready to hit the road?', href = pageWhatsApp(Astro.url.pathna
   .cta img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 100% 60%; }
   .copy { padding: 2.25rem var(--gutter) 2.75rem; }
   p { max-width: 34rem; font-size: var(--step-lead); font-weight: 500; margin-block: 0.7rem 1.5rem; }
-  h2 { font-size: calc(clamp(1.7rem, 0.7rem + 4.6vw, 4.4rem) * var(--h2-scale, 1)); }
+  h2 { font-size: clamp(1.7rem, 0.7rem + 4.6vw, 4.4rem); }
   @media (max-width: 899px) { .cta img { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--slant)), 0 100%); } }
   @media (min-width: 900px) {
     .cta img { position: absolute; inset: 0 0 0 auto; width: calc(46% + var(--slant)); height: 100%; aspect-ratio: auto; clip-path: polygon(calc(var(--slant) * 2) 0, 100% 0, 100% 100%, 0 100%); }

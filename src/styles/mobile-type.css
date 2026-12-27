@@ -1,0 +1,38 @@
+/*
+ * The one type scale for phones. Every size is set by role here, so a heading, figure or label is the
+ * same size on every page. !important is deliberate: it must win over each component's own styles.
+ */
+@media (max-width: 639px) {
+  body { font-size: 1rem; }
+  h1, h2, h3 { font-weight: 700 !important; letter-spacing: -0.005em !important; }
+
+  /* Page title 32px, section heading 22px, card heading 18px. */
+  h1 { font-size: clamp(1.7rem, 8vw, 2rem) !important; line-height: 1.15 !important; }
+  h2 { font-size: 1.375rem !important; line-height: 1.2 !important; }
+  h3 { font-size: 1.125rem !important; line-height: 1.3 !important; }
+  .footer h2, main nav h2 { font-size: 1.125rem !important; }
+  .bento .small h3, .bento .last h3 { font-size: 1rem !important; }
+
+  /* Large figures. */
+  .reviews .score strong, .sum b, .example dd:not(.how), .count { font-size: 2.25rem !important; }
+  .sum i { font-size: 1.75rem !important; }
+  .support .badge { font-size: 1.5rem !important; }
+  td strong, main dd:not(.how) strong { font-size: 1.25rem !important; }
+  .example dd.how { font-size: 0.9375rem !important; }
+
+  /* Names, numbers and links that act as small headings. */
+  .footer a.tel, .item a.tel, .drawer .links > li > a, .drawer summary,
+  .sign strong, .journeys .text strong, .reasons strong, .info strong, main dd:not(.how), .promise, .offer a { font-size: 1.125rem !important; }
+  .example dd:not(.how) { font-size: 2.25rem !important; }
+  main dt, tbody th, .reviews .name { font-size: 1.0625rem !important; }
+
+  /* Body text. */
+  .lead, .drawer .subs a, .item a:not(.tel), .trust li { font-size: 1rem !important; }
+
+  /* Buttons and actions: 16px. Form controls stay 16px so phones do not zoom into them. */
+  .btn, .text-link, .go, .filters button, .action a, .actions a, .drawer .tel, input, textarea, .vselect select, .vselect button { font-size: 1rem !important; }
+
+  /* Labels and fine print: 14px to 15px. */
+  label, .error, .after, .summary { font-size: 0.9375rem !important; }
+  .topbar, .note, .direct, .footer .base, .drawer .foot p, .reviews .source, .page-hero ol, main nav, .small, td:nth-of-type(2), .fleet ul { font-size: 0.875rem !important; }
+}

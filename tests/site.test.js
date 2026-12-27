@@ -58,7 +58,9 @@ test('contact links use only the confirmed details', () => {
   pages.forEach(({ html }) => {
     [...html.matchAll(/href="tel:([^"]+)"/g)].forEach(([, n]) => assert.ok(['+918252235529', '+919752312785'].includes(n), n));
     [...html.matchAll(/href="https:\/\/wa\.me\/(\d+)/g)].forEach(([, n]) => assert.equal(n, '918252235529'));
-    assert.doesNotMatch(html, /mailto:|type="email"|@gmail/);
+    [...html.matchAll(/href="mailto:([^"]+)"/g)].forEach(([, m]) => assert.equal(m, 'bharattourandtravelsbhopal@gmail.com'));
+    assert.match(html, /mailto:bharattourandtravelsbhopal@gmail\.com/);
+    assert.doesNotMatch(html, /type="email"/);
   });
 });
 

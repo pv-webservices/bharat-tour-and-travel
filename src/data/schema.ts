@@ -21,6 +21,7 @@ export const businessSchema = {
     telephone: site.phones[0].href.replace('tel:', ''),
     hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' },
   },
+  email: site.email,
   areaServed: [{ '@type': 'City', name: 'Bhopal' }, { '@type': 'Country', name: 'India' }],
   address: {
     '@type': 'PostalAddress',

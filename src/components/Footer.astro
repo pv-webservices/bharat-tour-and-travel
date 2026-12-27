@@ -6,6 +6,7 @@ import { credit, fullAddress, instagram, mapLink, nav, site, support } from '../
 import { services } from '../data/services';
 import { pageWhatsApp } from '../data/pages';
 const whatsapp = pageWhatsApp(Astro.url.pathname);
+const [mailName, mailHost] = site.email.split('@');
 ---
 <footer class="footer on-dark">
   <div class="container grid">
@@ -18,6 +19,7 @@ const whatsapp = pageWhatsApp(Astro.url.pathname);
       <h2>Contact</h2>
       {site.phones.map((phone) => <a class="tel" href={phone.href}><Icon name="phone" />{phone.label}</a>)}
       <a href={whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /><span>WhatsApp us</span></a>
+      <a href={`mailto:${site.email}`}><Icon name="mail" /><span>{mailName}<wbr />@{mailHost}</span></a>
       <a href={mapLink} target="_blank" rel="noopener"><Icon name="pin" /><span>{fullAddress}</span></a>
       <a href={instagram} target="_blank" rel="noopener"><Icon name="instagram" /><span>Follow us on Instagram</span></a>
     </address>
